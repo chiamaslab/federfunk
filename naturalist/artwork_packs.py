@@ -23,6 +23,7 @@ AUDUBON_REGISTRY = REGISTRY.with_name("audubon-public-domain-reviewed.json")
 NORTH_AMERICA_REGISTRY = REGISTRY.with_name("fugleramme-north-america-reviewed.json")
 HABIRD_REGISTRY = REGISTRY.with_name("habird-flight-reviewed.json")
 BATS_REGISTRY = REGISTRY.with_name("salt-lake-bats-reviewed.json")
+BAT_FLIGHT_ID = "utah-bats-flight-reviewed"
 SUPPORT_REMOVALS = REGISTRY.with_name("support-removals-reviewed.json")
 MAX_BYTES = 8_000_000
 MAX_PIXELS = 8_000_000
@@ -175,7 +176,7 @@ def registry():
 
 def registered_packs():
     """Keep the original upstream registry separate from our optional recipes."""
-    packs = registry()
+    packs = list(registry())
     if AUDUBON_REGISTRY.is_file():
         if AUDUBON_REGISTRY.stat().st_size > MAX_RECIPE_BYTES:
             raise ValueError("Artwork registry exceeds its size limit")
@@ -186,14 +187,30 @@ def registered_packs():
     flight = _habird_pack()
     if flight is not None:
         packs = [*packs, flight]
-    if BATS_REGISTRY.is_file():
-        if BATS_REGISTRY.stat().st_size > MAX_RECIPE_BYTES:
+    # The two bat collections have independent revisions and caches.
+    for pack_id, path in (("salt-lake-bats-reviewed", BATS_REGISTRY),
+                          (BAT_FLIGHT_ID, BATS_REGISTRY.with_name(BAT_FLIGHT_ID + ".json"))):
+        if not path.is_file():
+            continue
+        if path.stat().st_size > MAX_RECIPE_BYTES:
             raise ValueError("Bat artwork registry exceeds its size limit")
-        pack = json.loads(BATS_REGISTRY.read_text())
-        if (pack.get("schema_version") != 1 or pack.get("id") != "salt-lake-bats-reviewed"
-                or pack.get("kind") != BATS_KIND):
+        pack = json.loads(path.read_text())
+        kind = "library-png-v1" if pack_id == BAT_FLIGHT_ID else BATS_KIND
+        if (pack.get("schema_version") != 1 or pack.get("id") != pack_id
+                or pack.get("kind") != kind):
             raise ValueError("Unexpected bat artwork registry")
-        packs = [*packs, pack]
+        if pack_id == BAT_FLIGHT_ID:
+            entries = pack["assets"]
+            if (not 1 <= len(entries) <= 32 or pack["revision"] != _digest(
+                    "\n".join(a["source_sha256"] for a in entries).encode())):
+                raise ValueError("Unexpected bat study revision")
+            for a in entries:
+                if (a.get("artwork_kind") != "ai-generated" or not a.get("generation_prompt")
+                        or not a.get("taxonomy_evidence_url") or a["review"].get("status") != "reviewed"
+                        or a["review"].get("reviewed_source_sha256") != a["source_sha256"]
+                        or a["review"].get("reviewed_pixel_sha256") != a["pixel_sha256"]):
+                    raise ValueError("Incomplete bat study provenance")
+        packs.append(pack)
     return packs
 
 
@@ -477,6 +494,9 @@ def install_pack(pack_id, cache_root=None, source_directory=None):
     repository = Path(__file__).resolve().parent.parent
     if root.is_relative_to(repository):
         raise ValueError("Artwork packs must be cached outside the repository")
+    if pack_id == BAT_FLIGHT_ID:
+        from artwork_library import install
+        return install(root, collection=pack_id, source_directory=source_directory)
     opener = urllib.request.build_opener(_NoRedirect())
     if pack.get("kind") == AUDUBON_KIND:
         return _install_audubon(pack, root, opener, source_directory)
@@ -540,7 +560,7 @@ def _apply_reviewed_support_removals(assets):
     result = []
     for source in assets:
         edit = edits.get(source["id"])
-        if edit is None:
+        if edit is None or source.get("library_revision"):
             result.append(source)
             continue
         try:
@@ -590,16 +610,30 @@ def _apply_reviewed_support_removals(assets):
     return result
 
 
-def load_pack_assets(cache_root=None):
+def load_pack_assets(cache_root=None, *, library=None):
     """Read verified installed PNGs only; missing/corrupt entries are excluded.
 
     Installing the pack opts in. Uninstall by removing its external directory.
     This function performs no network operations and never creates directories.
     """
     root = cache_directory(cache_root)
+    if library is None:
+        from artwork_library import installed
+        library = installed(root)
     assets = []
     for pack in registered_packs():
         for entry in pack["assets"]:
+            released = library.get(entry["id"])
+            if (released and released["pack_id"] == pack["id"]
+                    and released["pack_revision"] == pack["revision"]
+                    and released["scientific_name"] == entry["scientific_name"]
+                    and released["source_sha256"] == entry["source_sha256"]):
+                # This file already includes any reviewed support removal.
+                assets.append(released)
+                continue
+            if pack["id"] == BAT_FLIGHT_ID:
+                # This collection is distributed exclusively with the library notices.
+                continue
             try:
                 path = _cache_path(root, pack, entry)
                 if not path.is_file() or path.stat().st_size > MAX_BYTES:

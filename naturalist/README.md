@@ -224,6 +224,50 @@ the preparation reproducible. Missing artwork never becomes a placeholder
 photo in the print. Additional exact-species variants can be added to the
 same catalogue.
 
+### Download the reviewed illustration library
+
+[Search the gallery](https://chiamaslab.github.io/federfunk-artwork/) or
+[browse the artwork repository](https://github.com/chiamaslab/federfunk-artwork).
+Version 1.0 includes 80 illustrations of 63 bird species and 9 bat
+illustrations. Each transparent PNG carries source and credit metadata.
+Choose **one** command on the machine running the companion, from this
+directory, using its Python environment.
+
+```sh
+.venv/bin/python artwork_library.py --species "Myotis lucifugus" "Lasiurus cinereus"
+.venv/bin/python artwork_library.py --bats
+.venv/bin/python artwork_library.py --all
+```
+
+For the default Debian service, use the installed Python and its persistent
+cache. The following example installs all 89 images and restarts the companion.
+
+```sh
+cd "$(systemctl show federfunk-feed --property=WorkingDirectory --value)"
+sudo python3 artwork_library.py --all --cache-root /var/lib/federfunk-artwork-packs
+sudo systemctl restart federfunk-feed
+```
+
+For custom services, match the cache configured with
+`FEDERFUNK_ARTWORK_PACK_CACHE` or `--artwork-packs`. The default for a
+personal installation is `~/.cache/federfunk/artwork-packs`. The downloader
+fetches the complete credit ledger and only the selected PNGs, including
+variants. A name must match the scientific label exactly. You can import the
+extracted **full** [release](https://github.com/chiamaslab/federfunk-artwork/releases/tag/v1.0.0)
+offline by adding `--source-directory /path/to/FederFunk-Illustrations`.
+
+The downloader checks a pinned manifest, file hashes, decoded pixels and
+embedded notices. Rerun the same command to repair a damaged download.
+The companion reads the cache offline. It prefers the released copy of a
+matching illustration, keeps saved selections and skips missing files.
+An earlier pack or bundled image remains available as a fallback. Remove
+the external `library` subdirectory to uninstall the downloaded collection.
+
+When sharing a print, retain the source credits, license links, notices and
+changes. See the [per-image terms](https://github.com/chiamaslab/federfunk-artwork/blob/v1.0.0/LICENSE.md).
+The dashboard, `/credits` and exported PNGs carry attribution. Keep the
+corresponding credit with any export that loses metadata.
+
 ### Optional collections
 
 The dashboard links to optional, reviewed Fugleramme packs. The original pack
@@ -279,6 +323,12 @@ with source hashes, edit prompts, taxonomy evidence and individual reviews.
 Install with `.venv/bin/python artwork_packs.py salt-lake-bats-reviewed`, then
 restart the companion. Exact scientific-name matching and the existing daily
 left/right settings apply. Installing artwork does not create detections.
+
+For five additional species, install the independent `utah-bats-flight-reviewed`
+pack with `.venv/bin/python artwork_packs.py utah-bats-flight-reviewed`.
+Restart the companion after installing either or both packs. These original
+AI-generated flight studies cover Yuma, Western Small-footed and California
+myotis, Western Red Bat and Spotted Bat. They use the same matching rules.
 See [the bat sources and limitations](artwork/packs/README.md#salt-lake-area-bats).
 
 ## Field notes and daily archive

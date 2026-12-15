@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "id": "utah-bats-flight-reviewed",
+  "kind": "library-png-v1",
+  "title": "Utah bats in flight · original illustrations",
+  "revision": "21fb995706fe52038a08bdf1310e11e251d042b0c31666720bbbbbe61060c615",
+  "description": "Five AI-generated naturalist studies of the Yuma, Western Small-footed and California myotis, Western Red Bat and Spotted Bat. Each was checked against published field marks.",
+  "source_url": "https://github.com/chiamaslab/federfunk-artwork/tree/v1.0.0/bats",
+  "rights": "CC BY 4.0 for rights held by the contributor",
+  "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight studies. Wildlife sources supplied species information only.",
+  "attribution_url": "https://github.com/chiamaslab/federfunk-artwork/blob/v1.0.0/CREDITS.txt",
+  "assets": [
+    {
+      "id": "yuma-myotis-flight",
+      "scientific_name": "Myotis yumanensis",
+      "common_name": "Yuma Myotis",
+      "creator": "FederFunk Naturalist · generated with OpenAI image generation",
+      "date": "2026-12-14",
+      "title": "Yuma Myotis · flight study",
+      "variant": "In flight · hand-colored engraving style (AI-generated)",
+      "source_url": "https://www.nps.gov/articles/000/yuma-myotis-bat.htm",
+      "source_type": "original-generated-png",
+      "source_sha256": "0bb1eceb49c74137bed7adddac577e5254085f2fd6704e113ba7a8a7ac773d6a",
+      "pixel_sha256": "8f247aadb31cca771f218ead767e0a68fa7d49bd07673e3c96ca972974802f10",
+      "width": 1774,
+      "height": 887,
+      "rights": "CC BY 4.0 for rights held by the contributor",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight study. Wildlife sources supplied species information only.",
+      "attribution_url": "https://github.com/chiamaslab/federfunk-artwork",
+      "changes": "Original AI-generated drawing for FederFunk. Credit metadata added without changing the pixels.",
+      "artwork_kind": "ai-generated",
+      "generation_prompt": "Create one original natural-history plate illustration for an e-paper wildlife field collection. A single anatomically plausible real bat in flight, entire animal in frame, on a genuinely transparent alpha background. Fine 19th-century hand-colored copper engraving, precise sepia hairline outlines and fine tapering crosshatching on the skin, rich, restrained watercolor washes, fur rendered hair by hair, readable values on white even at thumbnail size. Scientific and lifelike, confident silhouettes, not cute or stylized. In this wide landscape image let the wingspan occupy about 90% of the width with a clean margin beyond every tip.\nSubject: Yuma myotis (Myotis yumanensis), tiny, agile water-foraging western North American bat. Show a dynamic front three-quarter ventral view, bat approaching and heading toward the viewer's LEFT, in an easy bank. Clearly visible pale sandy buff underside shading into short even matte medium earthy brown fur on nape and flanks, small pointed glossy dark brown ears with a narrow erect tragus each, short plain brown muzzle, tiny black eyes. Broad dark smoky umber almost black flight membranes with warm fine veins. The long right side of the composition is filled by a completely spread wing reaching out and slightly upwards and the opposite wing angles up, fully visible. Feet are relatively substantial for a tiny myotis. Keep face and chest well lit. No prominent black mask.\nAuthentic bat anatomy: two forelimbs form two wings, each with an elbow, a bent forearm leading to a small hooked thumb at the wrist, elongated fingers supporting a single continuous skin membrane from shoulder to wingtip and back to the hind ankle. Two tiny clawed hind feet flanking exactly one triangular tail membrane between the hind legs, the tail enclosed within its center. Skin should read as thin, shaded and veined, but do not leave transparent holes in the animal. Small eyes, closed mouth, simple muzzle. No protruding rodent tail, leaf nose, exposed teeth, extra limbs, giant thumb claws, bird feathers, scalloped Halloween shapes, fantasy effects, cast shadows, background wash, halo, white edge, paper, scenery, props, labels, writing, border, watermark, other animals or inset details.",
+      "pose": "flight",
+      "taxonomy_evidence_url": "https://www.nps.gov/articles/000/yuma-myotis-bat.htm",
+      "field_mark_urls": [
+        "https://www.nps.gov/articles/000/yuma-myotis-bat.htm",
+        "https://tpwd.texas.gov/huntwild/wild/species/yuma/"
+      ],
+      "region_evidence_url": "https://stateparks.utah.gov/parks/antelope-island/park-mammals/",
+      "subject_geometry": {
+        "pixel_sha256": "8f247aadb31cca771f218ead767e0a68fa7d49bd07673e3c96ca972974802f10",
+        "size": [
+          1774,
+          887
+        ],
+        "polygons": [],
+        "exclude": [],
+        "review": {
+          "status": "reviewed",
+          "date": "2026-12-14",
+          "scope": "One animal on native transparent alpha. No perch or secondary subjects."
+        }
+      },
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-14",
+        "species_check": "Brown crown, pale buff chest, pointed dark brown ears, short muzzle and broad dusky wings. Both feet and the pointed tail fan are visible.",
+        "orientation": "Facing left in a bank with the nearer wing spread right and the opposite wing raised.",
+        "crop": "One complete bat, clear wingtips, both feet and tail membrane. No scenery, labels or other animals.",
+        "scope": "Inspected the full figure against the species descriptions. Flight pose, proportions, digits and fine markings are artistic approximations. For display only. An acoustic label does not confirm species identity.",
+        "limitation": "A stylized head and prominent feet. Yuma and Little Brown Myotis can be difficult to distinguish.",
+        "reviewed_source_sha256": "0bb1eceb49c74137bed7adddac577e5254085f2fd6704e113ba7a8a7ac773d6a",
+        "reviewed_pixel_sha256": "8f247aadb31cca771f218ead767e0a68fa7d49bd07673e3c96ca972974802f10",
+        "reviewed_sha256": "0bb1eceb49c74137bed7adddac577e5254085f2fd6704e113ba7a8a7ac773d6a"
+      }
+    },
+    {
+      "id": "western-small-footed-myotis-flight",
+      "scientific_name": "Myotis ciliolabrum",
+      "common_name": "Western Small-footed Myotis",
+      "creator": "FederFunk Naturalist · generated with OpenAI image generation",
+      "date": "2026-12-14",
+      "title": "Western Small-footed Myotis · flight study",
+      "variant": "In flight · hand-colored engraving style (AI-generated)",
+      "source_url": "https://tpwd.texas.gov/huntwild/wild/species/westsmfoot/",
+      "source_type": "original-generated-png",
+      "source_sha256": "fdef2f4ae33256dc088696fc3983eda14224b4093fab0fbd9c15c3bbbf86c19c",
+      "pixel_sha256": "e26900640c382849fb24a33c168a076ddf5e7362c89bad0bdd62f184969b3394",
+      "width": 1774,
+      "height": 887,
+      "rights": "CC BY 4.0 for rights held by the contributor",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight study. Wildlife sources supplied species information only.",
+      "attribution_url": "https://github.com/chiamaslab/federfunk-artwork",
+      "changes": "Original AI-generated drawing for FederFunk. Credit metadata added without changing the pixels.",
+      "artwork_kind": "ai-generated",
+      "generation_prompt": "Create one original natural-history plate illustration for an e-paper wildlife field collection. A single anatomically plausible real bat in flight, entire animal in frame, on a genuinely transparent alpha background. Fine 19th-century hand-colored copper engraving, precise sepia hairline outlines and fine tapering crosshatching on the skin, rich, restrained watercolor washes, fur rendered hair by hair, readable values on white even at thumbnail size. Scientific and lifelike, confident silhouettes, not cute or stylized. In this wide landscape image let the wingspan occupy about 90% of the width with a clean margin beyond every tip.\nSubject: western small-footed myotis (Myotis ciliolabrum), a very small American vesper bat. A frontal, nearly symmetrical, slightly from below flight portrait. Elevated wide open wings on the upstroke form a shallow V framing a small body with both feet visible, directly approaching the observer. Show its characteristic pale straw and golden buff sandy fur on head contrasting dramatically with its unmistakable continuous very dark brown-black mask across both eyes, cheeks and nose and two jet black, modest upright pointed ears with narrow inner tragi. The muzzle is low, broad and gently sloped. Pale cream belly, dark charcoal-brown membranes and exceptionally tiny dark hind feet. Sharp textures of fine buff fur against the warm black velvety face and ears.\nAuthentic bat anatomy: two forelimbs form two wings, each with an elbow, a bent forearm leading to a small hooked thumb at the wrist, elongated fingers supporting a single continuous skin membrane from shoulder to wingtip and back to the hind ankle. Two tiny clawed hind feet flanking exactly one triangular tail membrane between the hind legs, the tail enclosed within its center. Skin should read as thin, shaded and veined, but do not leave transparent holes in the animal. Small eyes, closed mouth, simple muzzle. No protruding rodent tail, leaf nose, exposed teeth, extra limbs, giant thumb claws, bird feathers, scalloped Halloween shapes, fantasy effects, cast shadows, background wash, halo, white edge, paper, scenery, props, labels, writing, border, watermark, other animals or inset details.",
+      "pose": "flight",
+      "taxonomy_evidence_url": "https://tpwd.texas.gov/huntwild/wild/species/westsmfoot/",
+      "field_mark_urls": [
+        "https://tpwd.texas.gov/huntwild/wild/species/westsmfoot/",
+        "https://www.fs.usda.gov/sites/nfs/files/legacy-media/blackhills/small_footed_bat.pdf#page=6"
+      ],
+      "region_evidence_url": "https://nhmu.utah.edu/mammals-wasatch-front",
+      "subject_geometry": {
+        "pixel_sha256": "e26900640c382849fb24a33c168a076ddf5e7362c89bad0bdd62f184969b3394",
+        "size": [
+          1774,
+          887
+        ],
+        "polygons": [],
+        "exclude": [],
+        "review": {
+          "status": "reviewed",
+          "date": "2026-12-14",
+          "scope": "One animal on native transparent alpha. No perch or secondary subjects."
+        }
+      },
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-14",
+        "species_check": "Buff crown, contrasting continuous dark mask over eyes and muzzle, black ears, pale belly and small feet. The face is broader than in the California Myotis study.",
+        "orientation": "Front view with both wings raised, dark ears upright and feet flanking the tail membrane.",
+        "crop": "One complete bat, clear wingtips, both feet and tail membrane. No scenery, labels or other animals.",
+        "scope": "Inspected the full figure against the species descriptions. Flight pose, proportions, digits and fine markings are artistic approximations. For display only. An acoustic label does not confirm species identity.",
+        "limitation": "The facial pattern and proportions are illustrative. Foot size and skull shape cannot be measured from this image.",
+        "reviewed_source_sha256": "fdef2f4ae33256dc088696fc3983eda14224b4093fab0fbd9c15c3bbbf86c19c",
+        "reviewed_pixel_sha256": "e26900640c382849fb24a33c168a076ddf5e7362c89bad0bdd62f184969b3394",
+        "reviewed_sha256": "fdef2f4ae33256dc088696fc3983eda14224b4093fab0fbd9c15c3bbbf86c19c"
+      }
+    },
+    {
+      "id": "western-red-bat-flight",
+      "scientific_name": "Lasiurus blossevillii",
+      "common_name": "Western Red Bat",
+      "creator": "FederFunk Naturalist · generated with OpenAI image generation",
+      "date": "2026-12-14",
+      "title": "Western Red Bat · flight study",
+      "variant": "In flight · hand-colored engraving style (AI-generated)",
+      "source_url": "https://www.nps.gov/sagu/learn/nature/bats.htm",
+      "source_type": "original-generated-png",
+      "source_sha256": "a15b686736ab566899e9bec4ef9faa54f46f7c134d3e77668524caac80c09b72",
+      "pixel_sha256": "8bac84ca3429585bbef6fd9c2e68c8cb274a283f71b621b9bdc863138e3fbff6",
+      "width": 1774,
+      "height": 887,
+      "rights": "CC BY 4.0 for rights held by the contributor",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight study. Wildlife sources supplied species information only.",
+      "attribution_url": "https://github.com/chiamaslab/federfunk-artwork",
+      "changes": "Original AI-generated drawing for FederFunk. Credit metadata added without changing the pixels.",
+      "artwork_kind": "ai-generated",
+      "generation_prompt": "Create one original natural-history plate illustration for an e-paper wildlife field collection. A single anatomically plausible real bat in flight, entire animal in frame, on a genuinely transparent alpha background. Fine 19th-century hand-colored copper engraving, precise sepia hairline outlines and fine tapering crosshatching on the skin, rich, restrained watercolor washes, fur rendered hair by hair, readable values on white even at thumbnail size. Scientific and lifelike, confident silhouettes, not cute or stylized. In this wide landscape image let the wingspan occupy about 90% of the width with a clean margin beyond every tip.\nSubject: North American western red bat (desert red bat, Lasiurus frantzii, historically Lasiurus blossevillii in the West). A beautifully warm rusty brick-red to burnished cinnamon furred tree bat with a compact, rounded body, two short blunt rounded ears nestled in the fur, dark short simple muzzle and tiny eyes. Distinct small creamy white tufts at the front of both shoulders near the neck. Show in an elegant gliding three-quarter view, slightly from above in a gentle bank so the back, face turned towards the viewer's left and shoulders can all be seen. Sunlit rusty fur extends across much of the top of the broad triangular tail membrane. Long tapering spread wings, one higher than the other, dark warm chocolate-brown membranes contrasting the russet fur, finely detailed russet forearms. Not silvery or hoary. No spots on the wings.\nAuthentic bat anatomy: two forelimbs form two wings, each with an elbow, a bent forearm leading to a small hooked thumb at the wrist, elongated fingers supporting a single continuous skin membrane from shoulder to wingtip and back to the hind ankle. Two tiny clawed hind feet flanking exactly one triangular tail membrane between the hind legs, the tail enclosed within its center. Skin should read as thin, shaded and veined, but do not leave transparent holes in the animal. Small eyes, closed mouth, simple muzzle. No protruding rodent tail, leaf nose, exposed teeth, extra limbs, giant thumb claws, bird feathers, scalloped Halloween shapes, fantasy effects, cast shadows, background wash, halo, white edge, paper, scenery, props, labels, writing, border, watermark, other animals or inset details.",
+      "pose": "flight",
+      "taxonomy_evidence_url": "https://www.mammaldiversity.org/taxon/1005582/",
+      "field_mark_urls": [
+        "https://www.nps.gov/sagu/learn/nature/bats.htm",
+        "https://tpwd.texas.gov/huntwild/wild/species/westred/"
+      ],
+      "region_evidence_url": "https://cnhp.colostate.edu/rmbh/bats/",
+      "subject_geometry": {
+        "pixel_sha256": "8bac84ca3429585bbef6fd9c2e68c8cb274a283f71b621b9bdc863138e3fbff6",
+        "size": [
+          1774,
+          887
+        ],
+        "polygons": [],
+        "exclude": [],
+        "review": {
+          "status": "reviewed",
+          "date": "2026-12-14",
+          "scope": "One animal on native transparent alpha. No perch or secondary subjects."
+        }
+      },
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-14",
+        "species_check": "Rusty red head and body, two small cream shoulder patches, short rounded ears and a furred tail membrane. The illustration follows the North American Western Red Bat concept in the linked NPS account.",
+        "orientation": "Facing left, one wing tilted up and the other sweeping to the lower right. Both shoulders and the furred tail fan are visible.",
+        "crop": "One complete bat, clear wingtips, both feet and tail membrane. No scenery, labels or other animals.",
+        "scope": "Inspected the full figure against the species descriptions. Flight pose, proportions, digits and fine markings are artistic approximations. For display only. An acoustic label does not confirm species identity.",
+        "limitation": "The North American desert or western red bat is now treated as Lasiurus frantzii by the Mammal Diversity Database. The exact older regional label is retained for matching only.",
+        "reviewed_source_sha256": "a15b686736ab566899e9bec4ef9faa54f46f7c134d3e77668524caac80c09b72",
+        "reviewed_pixel_sha256": "8bac84ca3429585bbef6fd9c2e68c8cb274a283f71b621b9bdc863138e3fbff6",
+        "reviewed_sha256": "a15b686736ab566899e9bec4ef9faa54f46f7c134d3e77668524caac80c09b72"
+      },
+      "taxonomy_note": "The North American desert or western red bat is now treated as Lasiurus frantzii by the Mammal Diversity Database. The exact older regional label is retained for matching only.",
+      "current_scientific_name": "Lasiurus frantzii"
+    },
+    {
+      "id": "california-myotis-flight",
+      "scientific_name": "Myotis californicus",
+      "common_name": "California Myotis",
+      "creator": "FederFunk Naturalist · generated with OpenAI image generation",
+      "date": "2026-12-14",
+      "title": "California Myotis · flight study",
+      "variant": "In flight · hand-colored engraving style (AI-generated)",
+      "source_url": "https://tpwd.texas.gov/huntwild/wild/species/calmyotis/",
+      "source_type": "original-generated-png",
+      "source_sha256": "43eda4fb168f8015508945aac6942a1b58dcf5eac60d1c13c6be1493f65650b1",
+      "pixel_sha256": "f8e0bc5dcedc4ff8101d0d98915dd76f23a13a6ebf5e7f8ae2bc0863eabdfdf1",
+      "width": 1774,
+      "height": 887,
+      "rights": "CC BY 4.0 for rights held by the contributor",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight study. Wildlife sources supplied species information only.",
+      "attribution_url": "https://github.com/chiamaslab/federfunk-artwork",
+      "changes": "Original AI-generated drawing for FederFunk. Credit metadata added without changing the pixels.",
+      "artwork_kind": "ai-generated",
+      "generation_prompt": "Create one original natural-history plate illustration for an e-paper wildlife field collection. A single anatomically plausible real bat in flight, entire animal in frame, on a genuinely transparent alpha background. Fine 19th-century hand-colored copper engraving, precise sepia hairline outlines and fine tapering crosshatching on the skin, rich, restrained watercolor washes, fur rendered hair by hair, readable values on white even at thumbnail size. Scientific and lifelike, confident silhouettes, not cute or stylized. In this wide landscape image let the wingspan occupy about 90% of the width with a clean margin beyond every tip.\nSubject: California myotis (Myotis californicus), an exceptionally small, graceful western American vesper bat. A dynamic oblique banking flight with the animal traveling toward the viewer's RIGHT in a three-quarter side view slightly from above so the back and a clear profile of the face are visible. Foreground near wing sweeping diagonally out to lower left, the other wing raised and arched toward upper right. Display rich tawny chestnut, muted rusty brown, fine soft matte fur on its back and crown, a paler edge on the throat, rounded high forehead with a sharp step down to a short narrow brown muzzle, tiny eye. No contrasting black facial mask. Two slender medium pointed dark brown ears, dark thin smoky brown-black wing membranes, very small feet, a proportionally long, relatively bare membranous triangular tail fan between the legs. Delicate build.\nAuthentic bat anatomy: two forelimbs form two wings, each with an elbow, a bent forearm leading to a small hooked thumb at the wrist, elongated fingers supporting a single continuous skin membrane from shoulder to wingtip and back to the hind ankle. Two tiny clawed hind feet flanking exactly one triangular tail membrane between the hind legs, the tail enclosed within its center. Skin should read as thin, shaded and veined, but do not leave transparent holes in the animal. Small eyes, closed mouth, simple muzzle. No protruding rodent tail, leaf nose, exposed teeth, extra limbs, giant thumb claws, bird feathers, scalloped Halloween shapes, fantasy effects, cast shadows, background wash, halo, white edge, paper, scenery, props, labels, writing, border, watermark, other animals or inset details.",
+      "pose": "flight",
+      "taxonomy_evidence_url": "https://tpwd.texas.gov/huntwild/wild/species/calmyotis/",
+      "field_mark_urls": [
+        "https://tpwd.texas.gov/huntwild/wild/species/calmyotis/",
+        "https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Chiroptera/Myotis_californicus.php"
+      ],
+      "region_evidence_url": "https://nhmu.utah.edu/mammals-wasatch-front",
+      "subject_geometry": {
+        "pixel_sha256": "f8e0bc5dcedc4ff8101d0d98915dd76f23a13a6ebf5e7f8ae2bc0863eabdfdf1",
+        "size": [
+          1774,
+          887
+        ],
+        "polygons": [],
+        "exclude": [],
+        "review": {
+          "status": "reviewed",
+          "date": "2026-12-14",
+          "scope": "One animal on native transparent alpha. No perch or secondary subjects."
+        }
+      },
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-14",
+        "species_check": "Tawny back and paler underside, rounded forehead, narrow brown muzzle without a black mask, dark pointed ears, small feet and thin brown wing membranes.",
+        "orientation": "Right-facing profile in a bank with the nearer wing sweeping down to the left and the far wing raised.",
+        "crop": "One complete bat, clear wingtips, both feet and tail membrane. No scenery, labels or other animals.",
+        "scope": "Inspected the full figure against the species descriptions. Flight pose, proportions, digits and fine markings are artistic approximations. For display only. An acoustic label does not confirm species identity.",
+        "limitation": "Coat color varies. This view foreshortens the tail fan and cannot resolve skeletal characters of similar myotis species.",
+        "reviewed_source_sha256": "43eda4fb168f8015508945aac6942a1b58dcf5eac60d1c13c6be1493f65650b1",
+        "reviewed_pixel_sha256": "f8e0bc5dcedc4ff8101d0d98915dd76f23a13a6ebf5e7f8ae2bc0863eabdfdf1",
+        "reviewed_sha256": "43eda4fb168f8015508945aac6942a1b58dcf5eac60d1c13c6be1493f65650b1"
+      }
+    },
+    {
+      "id": "spotted-bat-flight",
+      "scientific_name": "Euderma maculatum",
+      "common_name": "Spotted Bat",
+      "creator": "FederFunk Naturalist · generated with OpenAI image generation",
+      "date": "2026-12-14",
+      "title": "Spotted Bat · flight study",
+      "variant": "In flight · hand-colored engraving style (AI-generated)",
+      "source_url": "https://tpwd.texas.gov/huntwild/wild/species/spotted/",
+      "source_type": "original-generated-png",
+      "source_sha256": "617cab28bef93f065147c569e8021aee63a244affd97a7cb90ccf6e6038bc2cc",
+      "pixel_sha256": "7db809ba748b86eef1beea6433827e7f6f9ad20437a1e5ef4ab407590f572128",
+      "width": 1774,
+      "height": 887,
+      "rights": "CC BY 4.0 for rights held by the contributor",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FederFunk Naturalist (chiamaslab), 2026. AI-generated flight study. Wildlife sources supplied species information only.",
+      "attribution_url": "https://github.com/chiamaslab/federfunk-artwork",
+      "changes": "Original AI-generated drawing for FederFunk. Credit metadata added without changing the pixels.",
+      "artwork_kind": "ai-generated",
+      "generation_prompt": "Create one original natural-history plate illustration for an e-paper wildlife field collection. A single anatomically plausible real bat in flight, entire animal in frame, on a genuinely transparent alpha background. Fine 19th-century hand-colored copper engraving, precise sepia hairline outlines and fine tapering crosshatching on the skin, rich, restrained watercolor washes, fur rendered hair by hair, readable values on white even at thumbnail size. Scientific and lifelike, confident silhouettes, not cute or stylized. In this wide landscape image let the wingspan occupy about 90% of the width with a clean margin beyond every tip.\nSubject: Spotted Bat (Euderma maculatum), shown from DIRECTLY ABOVE, a true DORSAL back view. It flies away toward the TOP of the composition, hind feet and tail fan toward bottom. A crisp, elegant, almost symmetrical study, both long wings outspread to left and right. Its most important field mark must be exact: on the velvet jet BLACK FUR OF THE BACK are precisely THREE conspicuous round creamy white fur spots in a triangle: one on each shoulder just behind the ears, plus one centered lower down on the rump at the base of the tail. The white patches must all be on the body fur, not on wing membranes. No other spots. Extremely long, upright paired salmon pink ears with delicate internal ribs, each nearly as long as its torso, splayed slightly apart towards the top. Show the dark crown of head, back of the ears and back of animal, NEVER face or white belly. Attach long warm smoky rose-taupe gray brown membranous wings with muted pink digits. Bare triangular muted pinkish brown tail membrane. The image must clearly show all three white spots against the black back, two above and one below.\nAuthentic bat anatomy: two forelimbs form two wings, each with an elbow, a bent forearm leading to a small hooked thumb at the wrist, elongated fingers supporting a single continuous skin membrane from shoulder to wingtip and back to the hind ankle. Two tiny clawed hind feet flanking exactly one triangular tail membrane between the hind legs, the tail enclosed within its center. Skin should read as thin, shaded and veined, but do not leave transparent holes in the animal. Small eyes, closed mouth, simple muzzle. No protruding rodent tail, leaf nose, exposed teeth, extra limbs, giant thumb claws, bird feathers, scalloped Halloween shapes, fantasy effects, cast shadows, background wash, halo, white edge, paper, scenery, props, labels, writing, border, watermark, other animals or inset details.",
+      "pose": "flight",
+      "taxonomy_evidence_url": "https://tpwd.texas.gov/huntwild/wild/species/spotted/",
+      "field_mark_urls": [
+        "https://tpwd.texas.gov/huntwild/wild/species/spotted/",
+        "https://www.fieldguide.mt.gov/speciesDetail.aspx?elcode=AMACC07010"
+      ],
+      "region_evidence_url": "https://nhmu.utah.edu/mammals-wasatch-front",
+      "subject_geometry": {
+        "pixel_sha256": "7db809ba748b86eef1beea6433827e7f6f9ad20437a1e5ef4ab407590f572128",
+        "size": [
+          1774,
+          887
+        ],
+        "polygons": [],
+        "exclude": [],
+        "review": {
+          "status": "reviewed",
+          "date": "2026-12-14",
+          "scope": "One animal on native transparent alpha. No perch or secondary subjects."
+        }
+      },
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-14",
+        "species_check": "Exactly three light patches on the black back, one behind each shoulder and one on the rump. Very long pink ears and gray-brown membranes with pink supporting digits.",
+        "orientation": "Dorsal view facing up with spread wings, feet and a triangular tail membrane below.",
+        "crop": "One complete bat, clear wingtips, both feet and tail membrane. No scenery, labels or other animals.",
+        "scope": "Inspected the full figure against the species descriptions. Flight pose, proportions, digits and fine markings are artistic approximations. For display only. An acoustic label does not confirm species identity.",
+        "limitation": "Schematic dorsal pose. Ear folds and the size and spacing of spots are approximate.",
+        "reviewed_source_sha256": "617cab28bef93f065147c569e8021aee63a244affd97a7cb90ccf6e6038bc2cc",
+        "reviewed_pixel_sha256": "7db809ba748b86eef1beea6433827e7f6f9ad20437a1e5ef4ab407590f572128",
+        "reviewed_sha256": "617cab28bef93f065147c569e8021aee63a244affd97a7cb90ccf6e6038bc2cc"
+      }
+    }
+  ]
+}

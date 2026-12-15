@@ -263,6 +263,14 @@
     }, 350);
   }
 
+  function addCreditNotice(container, credit) {
+    if (credit.source_rights_notes) container.append(node("span", "credit-note", credit.source_rights_notes));
+    if (!credit.license_notice) return;
+    const details = node("details");
+    details.append(node("summary", "credit-note", "Full license notice"), node("p", "credit-note", credit.license_notice));
+    container.append(details);
+  }
+
   function renderPreviewCredits(previews) {
     const list = byId("presentation-credit-list");
     list.replaceChildren();
@@ -275,7 +283,9 @@
       row.append(node("strong", "", credit.common_name || credit.scientific_name || credit.title));
       row.append(node("span", "credit-note", credit.attribution || [credit.creator || credit.artist, credit.rights || credit.license].filter(Boolean).join(" · ")));
       if (credit.changes) row.append(node("span", "credit-note", credit.changes));
-      for (const [label, value] of [["Source", credit.source_url], ["License", credit.rights_url || credit.license_url]]) {
+      addCreditNotice(row, credit);
+      for (const [label, value] of [["Source", credit.source_url], ["License", credit.rights_url || credit.license_url],
+        ["Credits", credit.attribution_url], ["Preparation terms", credit.contribution_rights_url]]) {
         const href = safeUrl(value);
         if (!href) continue;
         const link = node("a", "", label);
@@ -550,8 +560,12 @@
     const used = new Set(((state.display_stats || state.stats)?.species || []).map((bird) => bird.artwork_id).filter(Boolean));
     const classic = displayStyle(state) === "classic";
     const photos = classic && displaySettings(state).classic_media !== "drawings";
+    const saved = new Map((state.artwork_credits || []).map((item) => [artworkId(item), item]));
     const credits = classic ? (Array.isArray(state.photo_credits) ? state.photo_credits : [])
-      : catalogue(state).filter((item) => used.has(artworkId(item)));
+      : catalogue(state).filter((item) => used.has(artworkId(item))).map((item) => {
+        const printed = saved.get(artworkId(item));
+        return printed?.display_mirrored ? { ...item, changes: printed.changes } : item;
+      });
     byId("sources-heading").textContent = "Image credits";
     byId("sources-heading").append(node("span", "muted", "Sources & licenses"));
     byId("credits-description").textContent = photos
@@ -569,7 +583,7 @@
       const item = node("li");
       const source = safeUrl(artwork.source_url || artwork.source || artwork.url);
       const name = artwork.common_name || artwork.scientific_name || (photos ? "Bird photograph" : "Bird illustration");
-      const title = node(source ? "a" : "span", "credit-title", `${name} · ${artworkTitle(artwork)}`);
+      const title = node(source ? "a" : "span", "credit-title", `${name} · ${artwork.credit_title || artworkTitle(artwork)}`);
       if (source) { title.href = source; title.target = "_blank"; title.rel = "noopener noreferrer"; }
       const details = [artwork.artist || artwork.creator, artwork.year || artwork.date, artwork.license || artwork.rights,
         photos ? artwork.source_provider : null].filter(Boolean).join(" · ");
@@ -577,10 +591,12 @@
       if (details) item.append(node("span", "credit-note", details));
       if (typeof artwork.attribution === "string" && artwork.attribution) item.append(node("span", "credit-note", artwork.attribution));
       if (typeof artwork.changes === "string" && artwork.changes) item.append(node("span", "credit-note", `Image changes: ${artwork.changes}`));
+      addCreditNotice(item, artwork);
       const links = node("div", "credit-links");
       const included = new Set();
       for (const [label, value] of [["Source record", source], ["Archive", artwork.archive_url],
-        ["Prepared drawing", artwork.upstream_url],
+        ["Prepared drawing", artwork.upstream_url], ["Credits", artwork.attribution_url],
+        ["Preparation credit", artwork.contribution_url], ["Preparation terms", artwork.contribution_rights_url],
         ["Photographer", photos ? artwork.author_url : null],
         [photos ? "Original photo" : "Original scan", artwork.original_image_url || artwork.image_url], ["Rights & license", artwork.rights_url || artwork.license_url]]) {
         const href = safeUrl(value);

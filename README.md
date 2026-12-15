@@ -9,6 +9,10 @@ historical bird illustrations, portrait compositions sized by detection
 frequency, optional names/counts/QR links, and persistent web controls backed
 by BirdNET-Go. The companion keeps the existing large-display image endpoint.
 
+[Browse the 89 bird and bat illustrations](https://chiamaslab.github.io/federfunk-artwork/),
+[download the artwork and credits](https://github.com/chiamaslab/federfunk-artwork),
+or [install selected species on your server](naturalist/README.md#download-the-reviewed-illustration-library).
+
 It also adds [unused-audio shutdown](docs/sleep-power.md) for the integrated
 13.3-inch board. Both firmware builds and host tests pass; the reduction from
 the reported 11 mA sleep baseline still requires a physical current measurement.

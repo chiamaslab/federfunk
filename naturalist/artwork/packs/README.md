@@ -1,5 +1,11 @@
 # Optional reviewed artwork packs
 
+The [illustration library downloader](../../README.md#download-the-reviewed-illustration-library)
+can fetch reviewed, ready-to-use PNGs for all these packs together or by
+scientific name. The commands below remain available for individual packs.
+For each image the companion uses a verified library copy first, with
+stable IDs and the same species and variant order.
+
 `registry.json` is a small reviewed allowlist, not an automatic import of an
 upstream collection. The first pack contains nine individual birds from
 Fugleramme, pinned to commit `33b943b41222b980f7bde913f3453028ea401fe7`:
@@ -217,6 +223,43 @@ The original downloaded scans are retained in the ignored preparation
 archive; their institutional URLs and exact hashes remain in the registry.
 The daily direction option and Original/Mirrored overrides also apply to
 these illustrations. No bat recording or historical print is synthesized.
+
+### Five additional Utah bats in flight
+
+The separate [flight pack](utah-bats-flight-reviewed.json) contains five
+original **AI-generated** illustrations in the style of hand-colored engravings.
+Each is a single animal on transparent alpha. The four historical images keep
+their existing IDs, revision and cache. Install either or both packs and
+restart the companion once, using the same cache as the service.
+
+```sh
+.venv/bin/python artwork_packs.py utah-bats-flight-reviewed
+```
+
+| Display name | Exact regional classifier label | Field marks and species sources |
+| --- | --- | --- |
+| Yuma Myotis | *Myotis yumanensis* | [National Park Service](https://www.nps.gov/articles/000/yuma-myotis-bat.htm) |
+| Western Small-footed Myotis | *Myotis ciliolabrum* | [Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/westsmfoot/) |
+| Western Red Bat | *Lasiurus blossevillii* | [Saguaro National Park](https://www.nps.gov/sagu/learn/nature/bats.htm) |
+| California Myotis | *Myotis californicus* | [Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/calmyotis/) |
+| Spotted Bat | *Euderma maculatum* | [Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/spotted/) |
+
+The [Rocky Mountain Bat Hub](https://cnhp.colostate.edu/rmbh/bats/) uses the
+regional Western Red Bat label above. The [Mammal Diversity Database](https://www.mammaldiversity.org/taxon/1005582/)
+recognizes the North American species as *Lasiurus frantzii* following a split.
+The record preserves the regional model's label and documents the newer name.
+No global synonym or cross-species fallback is applied.
+
+The five studies were generated from text. Species accounts informed the
+prompts and visual review. The registry records the original file hashes,
+prompts, field references, reviews and decoded pixel hashes. The installer
+downloads the [credited PNGs](https://github.com/chiamaslab/federfunk-artwork/tree/v1.0.0/bats)
+from the pinned library or imports them from an extracted full release with
+`--source-directory`. The distributed files have the same pixels as the
+originals. FederFunk Naturalist (chiamaslab) shares any rights it holds in
+these studies under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Poses, proportions and markings are illustrative.
+Use the recordings and independent evidence to assess a detection.
 
 ## API and checks
 

@@ -118,5 +118,30 @@ class BatPackTests(unittest.TestCase):
             validate_frame(render.pack(canvas)[0])
 
 
+class BatFlightTests(unittest.TestCase):
+    def test_only_reviewed_exact_labels_and_disclosed_generated_sources(self):
+        pack = next(p for p in packs.registered_packs() if p["id"] == packs.BAT_FLIGHT_ID)
+        expected = {
+            "Myotis yumanensis": "Yuma Myotis",
+            "Myotis ciliolabrum": "Western Small-footed Myotis",
+            "Lasiurus blossevillii": "Western Red Bat",
+            "Myotis californicus": "California Myotis",
+            "Euderma maculatum": "Spotted Bat",
+        }
+        self.assertEqual({a["scientific_name"]: a["common_name"] for a in pack["assets"]}, expected)
+        for asset in pack["assets"]:
+            self.assertIn(asset["scientific_name"], asset["generation_prompt"])
+            self.assertTrue(asset["review"]["species_check"] and asset["field_mark_urls"])
+            self.assertIn("AI-generated", asset["attribution"])
+            self.assertEqual(asset["rights_url"], "https://creativecommons.org/licenses/by/4.0/")
+        with tempfile.TemporaryDirectory() as cache, patch("artwork_library.install", return_value=5) as fetch:
+            self.assertEqual(packs.install_pack(packs.BAT_FLIGHT_ID, cache), 5)
+            fetch.assert_called_once_with(Path(cache).resolve(), collection=packs.BAT_FLIGHT_ID, source_directory=None)
+        birds = [dict(scientific_name=n, common_name=n, count=1)
+                 for n in [*expected, "Myotis volans", "Lasiurus frantzii"]]
+        selected = render.choose_birds(birds, render.DEFAULTS, pack["assets"], date="2026-12-14")
+        self.assertEqual({b["scientific_name"]: a["common_name"] for b, a in selected}, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

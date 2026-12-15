@@ -97,15 +97,24 @@
   function credits(assets) {
     const list=el("ul","detail-credits");
     for(const a of assets || []) {
-      const row=el("li");row.append(el("strong","",a.title || a.common_name || a.scientific_name));
+      const row=el("li");row.append(el("strong","",a.credit_title || a.title || a.common_name || a.scientific_name));
       row.append(el("p","small muted",[a.creator || a.artist,a.date || a.year,a.rights || a.license].filter(Boolean).join(" · ")));
       if(a.attribution)row.append(el("p","small muted",a.attribution));
+      if(a.source_rights_notes)row.append(el("p","small muted",a.source_rights_notes));
+      if(a.license_notice){
+        const notice=el("details");
+        notice.append(el("summary","small","Full license notice"),el("p","small",a.license_notice));
+        row.append(notice);
+      }
       const changes=a.changes || a.modifications;
       if(changes)row.append(el("p","small muted","Image changes: "+(Array.isArray(changes)?changes.join("; "):changes)));
       const links=el("div","detail-links");
       if(a.source_url)links.append(link("Original source ↗",a.source_url));
       if(a.rights_url)links.append(link("License ↗",a.rights_url));
       if(a.upstream_url)links.append(link("Prepared drawing ↗",a.upstream_url));
+      if(a.attribution_url && a.attribution_url!==a.source_url)links.append(link("Credits ↗",a.attribution_url));
+      if(a.contribution_url)links.append(link("Preparation credit ↗",a.contribution_url));
+      if(a.contribution_rights_url)links.append(link("Preparation terms ↗",a.contribution_rights_url));
       row.append(links);list.append(row);
     }
     return list;

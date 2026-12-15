@@ -20,7 +20,7 @@ install -d -m 755 /opt/federfunk-feed/releases
 release_dir="$(mktemp -d /opt/federfunk-feed/releases/naturalist.XXXXXX)"
 chmod 755 "$release_dir"
 install -m 644 server.py render.py collage.py rounded_collage.py same_size_collage.py field_guide.py classic.py schedule.py audit_library.py \
-    history_store.py meaningful_updates.py bird_details.py color_profiles.py artwork_packs.py contour_artwork.py subject_geometry.py demo.json "$release_dir/"
+    history_store.py meaningful_updates.py bird_details.py color_profiles.py artwork_packs.py artwork_library.py contour_artwork.py subject_geometry.py demo.json "$release_dir/"
 cp -R artwork web "$release_dir/"
 chmod -R a+rX "$release_dir"
 # Optional public artwork is installed explicitly outside releases. The service

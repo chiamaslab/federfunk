@@ -28,10 +28,23 @@ DEFAULTS = dict(show_names=False, show_scientific=False, show_counts=False,
 
 
 def catalogue(directory=None, pack_directory=None):
-    from artwork_packs import load_pack_assets, asset_path
+    from artwork_packs import load_pack_assets, asset_path, cache_directory
+    from artwork_library import installed
     directory = Path(directory or ROOT / "artwork")
     manifest = json.loads((directory / "manifest.json").read_text())
-    assets = [*manifest["assets"], *load_pack_assets(pack_directory)]
+    library = installed(cache_directory(pack_directory))
+    assets = []
+    for original in manifest["assets"]:
+        # Only replace an exact reviewed predecessor with its credited copy.
+        # Custom manifests keep their own images, even if the names coincide.
+        released = library.get(original["id"])
+        if (released and not released.get("source_collection")
+                and released["prior_file_sha256"] == original["sha256"]
+                and released["scientific_name"] == original["scientific_name"]):
+            assets.append(released)
+        else:
+            assets.append(original)
+    assets.extend(load_pack_assets(pack_directory, library=library))
     seen = set()
     for asset in assets:
         if asset.get("review", {}).get("status") != "reviewed":
@@ -251,7 +264,11 @@ def compose(birds, settings, assets, artwork_dir=None, date=None):
     add_qr(canvas, settings)
     attribution = []
     for _, asset in selected:
-        attribution.append({key: asset.get(key) for key in ("title", "creator", "date", "source_url", "rights", "rights_url", "attribution", "license_notice", "changes", "display_mirrored", "display_transform")})
+        attribution.append({key: asset.get(key) for key in (
+            "title", "credit_title", "creator", "date", "source_url", "archive_url", "upstream_url",
+            "rights", "rights_url", "attribution", "attribution_url", "license_notice", "changes",
+            "contribution_url", "contribution_rights_url", "source_rights_notes",
+            "display_mirrored", "display_transform")})
     canvas.info["Artwork sources"] = json.dumps(attribution, ensure_ascii=False)
     add_print_rights(canvas, [asset for _, asset in selected])
     canvas.info["Bird hotspots"] = hotspots
