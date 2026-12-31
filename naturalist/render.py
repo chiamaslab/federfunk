@@ -28,7 +28,7 @@ DEFAULTS = dict(show_names=False, show_scientific=False, show_counts=False,
 
 
 def catalogue(directory=None, pack_directory=None):
-    from artwork_packs import load_pack_assets, asset_path, cache_directory
+    from artwork_packs import load_pack_assets, asset_path, cache_directory, reviewed_bundled_assets
     from artwork_library import installed
     directory = Path(directory or ROOT / "artwork")
     manifest = json.loads((directory / "manifest.json").read_text())
@@ -44,6 +44,7 @@ def catalogue(directory=None, pack_directory=None):
             assets.append(released)
         else:
             assets.append(original)
+    assets = reviewed_bundled_assets(assets, directory)
     assets.extend(load_pack_assets(pack_directory, library=library))
     seen = set()
     for asset in assets:

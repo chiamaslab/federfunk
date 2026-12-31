@@ -76,7 +76,7 @@
       "pixel_sha256": "729f5b50b982da4fee8bf7fb610ab2c1a074d5f6dda3b9b3ef1ed6d6363281eb",
       "width": 1200,
       "height": 732,
-      "figure_review": "Single resting swan, left-facing; complete bill, neck, body, folded wing, feet and tail retained with a small source ground patch."
+      "figure_review": "Resting swan with head turned to the left over its back, one visible webbed foot, reeds, stone and ground under its body."
     },
     {
       "slug": "hirundo-rustica-2",
@@ -88,7 +88,7 @@
       "pixel_sha256": "42fc0f7ae54cce4ad25cb572c50730d110eff2cfd935b4ab82014d94517f3750",
       "width": 1111,
       "height": 791,
-      "figure_review": "Single perched swallow, left-facing; bill, folded wings, deeply forked tail and visible feet retained with a short post."
+      "figure_review": "Swallow facing left with a long forked tail, feet gripping the cut end of a post and pale paper around the body."
     },
     {
       "slug": "phasianus-colchicus",
@@ -137,7 +137,7 @@
       "pixel_sha256": "af9334c1829c73a3cbdbdd907db7084f0962c987751a148a211cb6c76a089f12",
       "width": 1200,
       "height": 989,
-      "figure_review": "Single Varied Thrush in the original diagonal feeding pose; bill, wings, tail and visible feet retained with a short branch."
+      "figure_review": "Thrush leaning to the right with raised wings, rump and tail. Each foot grips a different green stem."
     },
     {
       "slug": "buteo-jamaicensis",
@@ -149,7 +149,7 @@
       "pixel_sha256": "52db86b3cfc002d999927f765b1f2a2503d4094f2d682bea1abdce0ef5ccb162",
       "width": 476,
       "height": 1035,
-      "figure_review": "Single upright hawk in left-facing profile; complete head, folded wings, barred tail and both feet retained on the source post."
+      "figure_review": "Hawk facing left with a hooked bill, folded wings, barred tail and a visible yellow foot on a tall post."
     },
     {
       "slug": "nycticorax-nycticorax",
@@ -161,7 +161,8 @@
       "pixel_sha256": "b2bff88e2f0db4f770fbab9d6cd4007012725e7e31adba1878e0e33bbf12dae5",
       "width": 1200,
       "height": 791,
-      "figure_review": "Single night heron standing left-facing; bill, folded wings, legs and feet retained with a small source marsh patch."
+      "figure_review": "The right-facing adult stands in front of a brown juvenile among rocks and marsh plants.",
+      "crop_review": "The source contains two birds. The reviewed display adaptation isolates exactly one bird, the foreground adult. It removes the juvenile, rocks and plants."
     },
     {
       "slug": "junco-hyemalis",
@@ -197,7 +198,7 @@
       "pixel_sha256": "cd59f0120b65ff0cf06bb7b67a2e2487578337a6d606810413f922679d7fd552",
       "width": 1174,
       "height": 1200,
-      "figure_review": "Single upright male hummingbird in left-facing profile; bill, folded wings, tail and feet retained with a short leafy perch."
+      "figure_review": "Male hummingbird flying toward the upper right, with swept wings, a spread tail and a leafy stem behind the body. No feet are visible."
     },
     {
       "slug": "setophaga-coronata",
@@ -221,7 +222,7 @@
       "pixel_sha256": "c932aaaa6d3cb121356ca22710e57f221918b5730bbac497259122dfba526687",
       "width": 701,
       "height": 1200,
-      "figure_review": "Single woodpecker climbing head-up; bill, red crest, wings, tail and gripping feet retained with a narrow trunk section."
+      "figure_review": "Woodpecker facing right with a red crest, open bill and fanned wing. A large vertical trunk fills the space behind the bill, claw, wing and tail."
     },
     {
       "slug": "gavia-immer-2",
@@ -233,7 +234,7 @@
       "pixel_sha256": "232ae11c435e1fca3f929e5cd082a49d024e3d24baa08c03b1026c540437b374",
       "width": 1200,
       "height": 588,
-      "figure_review": "Single swimming loon in right-facing profile; bill, neck, body, folded wing and tail retained with a small water patch."
+      "figure_review": "Loon in right profile with a webbed foot projecting under the belly. Rock and water extend below it."
     },
     {
       "slug": "sayornis-nigricans",
@@ -245,7 +246,7 @@
       "pixel_sha256": "d23d5d840ddc5669ae5167cf9ec95104456b019587f1e84a8e41744e142fe2ff",
       "width": 864,
       "height": 1200,
-      "figure_review": "Single phoebe in left-facing profile; bill, wings, long tail and visible feet retained with a short branch."
+      "figure_review": "Phoebe facing right on a forked green branch. Its long tail extends down and to the left."
     },
     {
       "slug": "myadestes-townsendi",
@@ -257,7 +258,7 @@
       "pixel_sha256": "d2c400963a4baa02e4d60f1a325d5d044f760c1881f0ad35e27cc43061479356",
       "width": 1058,
       "height": 903,
-      "figure_review": "Single solitaire in left-facing profile with raised wings; bill, wings, long tail and visible feet retained on a short branch."
+      "figure_review": "Solitaire with the bill pointing left and fanned tail raised to the right. Its two feet grip a long forked twig."
     },
     {
       "slug": "callipepla-californica",
@@ -293,7 +294,7 @@
       "pixel_sha256": "79ea6e909e61168d73764e8f5016cbe77e27c1bffc713356a1497c3bfa4eac95",
       "width": 908,
       "height": 1182,
-      "figure_review": "Single upright kestrel in left-facing profile; bill, wings, barred tail and both feet retained on the source branch."
+      "figure_review": "Kestrel with head turned to the right, partly spread wings and a fanned tail. The branch crosses the wing and tail."
     },
     {
       "slug": "corthylio-calendula",
@@ -341,7 +342,7 @@
       "pixel_sha256": "60de893db8d90f59ed11779843b2787aa680cb11eaa290af4e7ba2e1a3df21be",
       "width": 801,
       "height": 1200,
-      "figure_review": "Single wren in left-facing climbing pose; bill, wings, barred raised tail and gripping feet retained with a trunk strip."
+      "figure_review": "Wren looking right with a raised tail, a large upright trunk behind it and a diagonal branch beneath both feet."
     },
     {
       "slug": "quiscalus-quiscula",
@@ -353,7 +354,7 @@
       "pixel_sha256": "667cea3c8ba76d6c423affba6e6dd443fcbc00e2c78df4ea2fa1e5f84f360da3",
       "width": 980,
       "height": 1200,
-      "figure_review": "Single iridescent grackle in right-facing profile; bill, wings, long tail and both feet retained on a short branch."
+      "figure_review": "Grackle in left profile with a long iridescent tail. A branch and cut stump extend below its feet."
     },
     {
       "slug": "anser-albifrons-2",
@@ -389,7 +390,7 @@
       "pixel_sha256": "6ed531c54735706fb2fb818c219cb09a4f2f1d50c90576d2e0f91af6e2fb2486",
       "width": 930,
       "height": 1200,
-      "figure_review": "Single owl in left-facing profile; head, body, folded wings, tail and long legs retained on a short original perch."
+      "figure_review": "Owl with face turned toward the viewer, short barred tail and long legs. The feet grip a diagonal twig with pale paper between the legs."
     },
     {
       "slug": "tyrannus-tyrannus",
@@ -401,7 +402,7 @@
       "pixel_sha256": "e6ac41f99f7a3eba5fb66cfa59301cdc4dc67c6140f5eae56c932fe35a28badc",
       "width": 945,
       "height": 1200,
-      "figure_review": "Single kingbird in left-facing profile; bill, wings, white-tipped tail and both feet retained on a lichen-covered perch."
+      "figure_review": "Kingbird facing right with a white-tipped tail. A long green plant hangs down beneath its feet."
     },
     {
       "slug": "falco-peregrinus-2",
@@ -413,7 +414,7 @@
       "pixel_sha256": "7f762f4ab892051a3ac33b6d1d10cf3ff85a2aa64d3d4ba93d77abb572bd6e04",
       "width": 999,
       "height": 1200,
-      "figure_review": "Single upright falcon in right-facing profile; bill, wings, tail and both feet retained with a small rock base."
+      "figure_review": "Upright falcon looking back to the left, with talons splayed on a rock ledge above grass."
     },
     {
       "slug": "sitta-carolinensis",
@@ -425,7 +426,7 @@
       "pixel_sha256": "bf3b26e2d85565c19180ff4b47e576d1fdd10b0338a821afdb5ad234ae7543a1",
       "width": 1200,
       "height": 896,
-      "figure_review": "Single nuthatch in its natural head-down climbing pose; bill, wings, tail and gripping feet retained with a narrow branch."
+      "figure_review": "Inverted nuthatch looking down and left. A horizontal branch crosses the feet, neck and underside."
     }
   ]
 }

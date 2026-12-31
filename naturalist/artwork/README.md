@@ -1,9 +1,10 @@
 # Historical bird artwork
 
-This is a reviewed starter library for the local BirdNET
-species list: **23 species, 25 transparent variants**. All birds are excerpts
-from historical illustrations, not generated artwork or photographs. House
-Finch has male/female variants; European Starling has summer/winter plumages.
+The starter library contains **23 species and 25 transparent variants**
+traced from historical illustrations. For the American Crow, Lesser Goldfinch,
+Mountain Chickadee and Great Horned Owl, the renderer can apply separate
+[reviewed AI-assisted cutouts](packs/README.md#bird-only-adaptations).
+House Finch has male and female variants. European Starling has summer and winter plumages.
 Variant choice is artistic, not an inference of an individual bird's sex or
 plumage from an audio detection.
 
@@ -19,8 +20,8 @@ orientation and crop. The main collection also records the reviewed image hash;
 changing those pixels requires a new visual review. Review includes comparing
 each bird against its preserved source and viewing the transparent PNG composited
 on paper, so hidden RGB outside its alpha mask cannot be mistaken for visible
-background. Fine source plants that overlap a bird remain where removing them
-would require inventing anatomy.
+background. The original traced files retain overlapping plant details.
+The separate cutouts record any reconstruction and preserve the originals.
 
 ```sh
 python3 naturalist/artwork/prepare.py

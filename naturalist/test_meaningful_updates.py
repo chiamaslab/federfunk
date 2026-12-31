@@ -2,11 +2,13 @@
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import meaningful_updates as updates
 import render
@@ -75,6 +77,16 @@ class MeaningfulPolicyTests(unittest.TestCase):
         self.assertEqual(updates.publish_reason(old, old, settings(show_names=True)), "settings")
         self.assertIsNone(updates.publish_reason(old, old, settings(stop_voltage=3.35, refresh_interval_minutes=60)))
 
+    def test_same_id_new_pixels_refresh_once_but_metadata_changes_wait(self):
+        old = state({"A": 10})
+        old["artwork_credits"] = [dict(id="A-art", pixel_sha256="initial", sha256="old")]
+        new = deepcopy(old)
+        new["artwork_credits"][0].update(sha256="repacked", changes="Added a source link")
+        self.assertIsNone(updates.publish_reason(old, new, settings()))
+        new["artwork_credits"][0]["pixel_sha256"] = "clean-cutout"
+        self.assertEqual(updates.publish_reason(old, new, settings()), "artwork")
+        self.assertIsNone(updates.publish_reason(new, deepcopy(new), settings()))
+
     def test_visible_counts_and_names_refresh_but_hidden_counts_wait(self):
         config = settings(show_counts=True)
         old, new = state({"A": 100, "B": 100}, config=config), state({"A": 101, "B": 100}, config=config)
@@ -113,14 +125,21 @@ class MeaningfulFeedTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.feed = server.Feed("http://unused.invalid", Path(self.temp.name), assets=[])
         self.feed.settings = settings()
-        self.now = datetime.now(timezone.utc).replace(microsecond=0)
+        # This fixture advances 30 minutes within a single observation day.
+        self.now = datetime(2026, 10, 26, 18, tzinfo=timezone.utc)
         self.original = bundle(state({"A": 100, "B": 100}, self.now.isoformat(), self.feed.settings))
         self.feed.bundle = self.original
         server.save_bundle(self.feed.directory, self.original)
         self.feed.archive(self.original)
         self.old_day = (self.now - timedelta(days=1)).isoformat()
         self.feed.archive(bundle(state({"A": 3}, self.old_day, self.feed.settings)))
-        self.old_archive = self.feed.history.archived(self.old_day[:10], "download.zip")
+        self.old_archive = self.archive_contents(self.old_day[:10])
+
+    def archive_contents(self, day):
+        # Each download gets fresh ZIP timestamps. Compare every saved member.
+        data = self.feed.history.archived(day, "download.zip")
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            return [(name, archive.read(name)) for name in archive.namelist()]
 
     def refresh_with(self, counts):
         rows = [dict(scientific_name=name, common_name=name, count=count, max_confidence=.99) for name, count in counts.items()]
@@ -149,21 +168,21 @@ class MeaningfulFeedTests(unittest.TestCase):
         self.assertEqual(archived["stats"]["total_detections"], 210)
         self.assertEqual(archived["display_stats"], archived["stats"])
         self.assertEqual(self.feed.history.archived(day, "art.png"), self.candidate["art"])
-        self.assertEqual(self.feed.history.archived(self.old_day[:10], "download.zip"), self.old_archive)
+        self.assertEqual(self.archive_contents(self.old_day[:10]), self.old_archive)
         self.assertIsNotNone(self.feed.last_success)
         self.feed = server.Feed("http://unused.invalid", self.feed.directory, assets=[])
         self.assertEqual(self.feed.bundle["state"]["display_stats"]["total_detections"], 200)
         self.refresh_with({"A": 125, "B": 100})
         self.assertEqual(self.feed.bundle["frame"], self.candidate["frame"])
         self.assertEqual(self.feed.bundle["state"]["display_stats"]["total_detections"], 225)
-        self.assertEqual(self.feed.history.archived(self.old_day[:10], "download.zip"), self.old_archive)
+        self.assertEqual(self.archive_contents(self.old_day[:10]), self.old_archive)
 
     def test_policy_save_during_hold_never_replaces_fresh_archive_with_held_art(self):
         self.refresh_with({"A": 110, "B": 100})
         day = self.now.date().isoformat()
-        archive = self.feed.history.archived(day, "download.zip")
+        archive = self.archive_contents(day)
         self.feed.update_settings({"stop_voltage": 3.35, "update_mode": "every_check"})
-        self.assertEqual(self.feed.history.archived(day, "download.zip"), archive)
+        self.assertEqual(self.archive_contents(day), archive)
         self.assertEqual(self.feed.bundle["frame"], self.original["frame"])
         self.assertEqual(self.feed.bundle["state"]["display_stats"]["total_detections"], 200)
 

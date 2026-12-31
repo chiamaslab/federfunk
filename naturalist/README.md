@@ -198,8 +198,9 @@ show a stale-data notice in the dashboard.
 
 See [artwork/README.md](artwork/README.md) and `artwork/manifest.json` for
 species, variants, original scans, creators, historical dates, rights evidence,
-processing steps and checksums. These are historical illustrations, not
-generated birds or photos. Adding a second asset with the same scientific
+processing steps and checksums. The bundled originals are historical plates.
+The display uses [reviewed AI-assisted cutouts](artwork/packs/README.md#bird-only-adaptations)
+for selected figures. Adding a second asset with the same scientific
 name makes it available in the dashboard's illustration selector. Keep exact
 species identification, provenance and rights information when extending the
 collection. The manifest is checked on service startup; restart after adding
@@ -228,8 +229,11 @@ same catalogue.
 
 [Search the gallery](https://chiamaslab.github.io/federfunk-artwork/) or
 [browse the artwork repository](https://github.com/chiamaslab/federfunk-artwork).
-Version 1.0 includes 80 illustrations of 63 bird species and 9 bat
-illustrations. Each transparent PNG carries source and credit metadata.
+The downloader pins version 1.0.0 to keep existing offline caches usable.
+The companion applies the [31 corrections in v1.1.1](https://chiamaslab.github.io/federfunk-artwork/#updated)
+to matching originals at display time. The full collection contains 80 bird
+illustrations covering 63 species and nine bats. Each transparent PNG carries
+source and credit metadata.
 Choose **one** command on the machine running the companion, from this
 directory, using its Python environment.
 
@@ -264,7 +268,7 @@ An earlier pack or bundled image remains available as a fallback. Remove
 the external `library` subdirectory to uninstall the downloaded collection.
 
 When sharing a print, retain the source credits, license links, notices and
-changes. See the [per-image terms](https://github.com/chiamaslab/federfunk-artwork/blob/v1.0.0/LICENSE.md).
+changes. See the [per-image terms](https://github.com/chiamaslab/federfunk-artwork/blob/v1.1.1/LICENSE.md).
 The dashboard, `/credits` and exported PNGs carry attribution. Keep the
 corresponding credit with any export that loses metadata.
 
@@ -299,11 +303,12 @@ rights in their dashboard credits and exported PNG metadata; no visible
 copyright footer is added to the e-paper. See [pack instructions and terms](artwork/packs/README.md).
 
 A second optional pack, `audubon-public-domain-reviewed`, adds two Pine Siskin
-and three Sora variants from public-domain original plates. It stores only
-reviewed contour recipes and source records in Git; scans and prepared PNGs
-remain in the external cache. Install it with
+and three Sora variants from public-domain original plates. The installer
+uses reviewed contour recipes and stores scans and traced PNGs in the
+external cache. Install it with
 `.venv/bin/python artwork_packs.py audubon-public-domain-reviewed`.
-The original poses and pigment are preserved, with no reconstructed anatomy.
+The walking female Sora has a separate AI-assisted repair to the bill and
+throat based on Audubon's plate 233. The original scan stays intact.
 The cones held by the Pine Siskins are excluded from bird-area sizing.
 
 The optional `habird-flight-reviewed` pack adds eleven reviewed flying-bird

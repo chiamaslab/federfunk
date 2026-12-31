@@ -25,6 +25,7 @@ HABIRD_REGISTRY = REGISTRY.with_name("habird-flight-reviewed.json")
 BATS_REGISTRY = REGISTRY.with_name("salt-lake-bats-reviewed.json")
 BAT_FLIGHT_ID = "utah-bats-flight-reviewed"
 SUPPORT_REMOVALS = REGISTRY.with_name("support-removals-reviewed.json")
+BUNDLED_REMOVALS = REGISTRY.with_name("bundled-support-removals-reviewed.json")
 MAX_BYTES = 8_000_000
 MAX_PIXELS = 8_000_000
 MAX_SOURCE_BYTES = 80_000_000
@@ -537,19 +538,27 @@ def install_pack(pack_id, cache_root=None, source_directory=None):
     return installed
 
 
-def _apply_reviewed_support_removals(assets):
-    """Replace opted-in pack figures with reviewed, hash-bound local edits.
+def reviewed_bundled_assets(assets, directory):
+    """Apply the same cutouts to the original bundle and its credited release."""
+    if Path(directory).resolve() != BUNDLED_REMOVALS.parents[1].resolve():
+        return assets  # Custom artwork directories keep their own figures.
+    return _apply_reviewed_support_removals(assets, bundled_dir=directory)
+
+
+def _apply_reviewed_support_removals(assets, *, bundled_dir=None):
+    """Replace matching figures with reviewed, hash-bound local edits.
 
     The immutable upstream cache remains the provenance source. Stable asset
     IDs preserve saved selections; only matching source pixels can receive an
-    edit. These three PNGs are explicit AI-assisted adaptations, not original
-    historical pigment crops. No downloads occur in this read path.
+    edit. These PNGs are explicit AI-assisted adaptations. No downloads
+    occur in this read path.
     """
-    if not SUPPORT_REMOVALS.is_file():
+    registry_path = SUPPORT_REMOVALS if bundled_dir is None else BUNDLED_REMOVALS
+    if not registry_path.is_file():
         return assets
-    if SUPPORT_REMOVALS.stat().st_size > MAX_RECIPE_BYTES:
+    if registry_path.stat().st_size > MAX_RECIPE_BYTES:
         raise ValueError("Support-removal registry exceeds its size limit")
-    record = json.loads(SUPPORT_REMOVALS.read_text())
+    record = json.loads(registry_path.read_text())
     entries = record.get("assets")
     if (record.get("schema_version") != 1 or not isinstance(entries, list)
             or not 1 <= len(entries) <= 32):
@@ -560,10 +569,28 @@ def _apply_reviewed_support_removals(assets):
     result = []
     for source in assets:
         edit = edits.get(source["id"])
-        if edit is None or source.get("library_revision"):
+        # A library can already include the edit, or a newer restoration.
+        # Only replace the precise published predecessor that was reviewed.
+        if edit is None or (source.get("library_revision")
+                            and edit.get("input_sha256") != source["sha256"]):
             result.append(source)
             continue
         try:
+            if not source.get("library_revision"):
+                if bundled_dir is not None:
+                    if source["sha256"] != edit["bundled_sha256"]:
+                        result.append(source)
+                        continue
+                    # Verify the original bundle before adding its release credits.
+                    source = dict(source, pixel_sha256=edit["source_pixel_sha256"])
+                    _image(asset_path(source, bundled_dir).read_bytes(), source, "PNG")
+                # The original Audubon pack and bundle predate the library's
+                # preparation credit. The scan title can differ from the UI title.
+                if "source_attribution" in edit:
+                    source = dict(source, attribution=edit["source_attribution"],
+                                  credit_title=edit.get("credit_title", source["title"]),
+                                  contribution_url=edit["contribution_url"],
+                                  contribution_rights_url=edit["contribution_rights_url"])
             review = edit["review"]
             if (edit["scientific_name"] != source["scientific_name"]
                     or edit["source_sha256"] != source["source_sha256"]
@@ -573,7 +600,7 @@ def _apply_reviewed_support_removals(assets):
                     or review["reviewed_pixel_sha256"] != edit["pixel_sha256"]
                     or review["reviewed_sha256"] != edit["sha256"]):
                 continue
-            path = _safe(SUPPORT_REMOVALS.parent, edit["file"])
+            path = _safe(registry_path.parent, edit["file"])
             if not path.is_file() or path.stat().st_size > MAX_BYTES:
                 continue
             data = path.read_bytes()
@@ -587,22 +614,27 @@ def _apply_reviewed_support_removals(assets):
                 **source,
                 "width": edit["width"], "height": edit["height"],
                 "sha256": edit["sha256"], "pixel_sha256": edit["pixel_sha256"],
+                "description": "Edited cutout",
                 "variant": edit["variant"], "changes": changes, "modifications": changes,
                 "attribution": source["attribution"] + " " + edit["editor_credit"],
                 "review": review,
                 "source_pixel_sha256": source["pixel_sha256"],
                 "source_prepared_sha256": source["sha256"],
-                "edit_method": "AI-assisted support removal",
+                "edit_method": edit.get("edit_method", "AI-assisted support removal"),
                 "edit_prompt": edit["edit_prompt"],
                 "subject_geometry": {
                     "sha256": edit["sha256"], "pixel_sha256": edit["pixel_sha256"],
                     "size": [edit["width"], edit["height"]], "polygons": [], "exclude": [],
                     "review": {"status": "reviewed", "date": review["date"],
-                               "scope": "Bird-only alpha after reviewed support removal."},
+                               "scope": edit.get("geometry_review", "Bird-only alpha after reviewed support removal.")},
                 },
                 "file": path.name, "_resolved_path": str(path),
-                "_cache_root": str(SUPPORT_REMOVALS.parent.resolve()),
+                "_cache_root": str(registry_path.parent.resolve()),
             }
+            if bundled_dir is not None:
+                asset["pose"] = review["orientation"]
+                if not source.get("pack_id"):
+                    asset["file"] = str(path.relative_to(Path(bundled_dir).resolve()))
             result.append(asset)
         except (OSError, ValueError, KeyError, Image.DecompressionBombError):
             # A damaged/unreviewed replacement must never bypass verification.
@@ -628,7 +660,7 @@ def load_pack_assets(cache_root=None, *, library=None):
                     and released["pack_revision"] == pack["revision"]
                     and released["scientific_name"] == entry["scientific_name"]
                     and released["source_sha256"] == entry["source_sha256"]):
-                # This file already includes any reviewed support removal.
+                # Newer local edits are matched against the released file below.
                 assets.append(released)
                 continue
             if pack["id"] == BAT_FLIGHT_ID:

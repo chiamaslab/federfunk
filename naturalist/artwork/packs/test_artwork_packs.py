@@ -205,6 +205,93 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(entry["review"]["reviewed_pixel_sha256"], entry["pixel_sha256"])
 
 
+class ReleasedCutoutTests(unittest.TestCase):
+    def test_only_original_released_pixels_receive_the_new_reviewed_cutouts(self):
+        edits = {a["id"]: a for a in json.loads(packs.SUPPORT_REMOVALS.read_text())["assets"]}
+        source = {a["id"]: a for p in packs.registered_packs() for a in p["assets"]}
+        self.assertEqual(len(edits), 30)
+        for key, edit in edits.items():
+            if not edit.get("input_sha256"):
+                continue  # The first three edits shipped in the original release.
+            with self.subTest(artwork=key):
+                raw = dict(source[key], pack_id=edit["source_pack"], pack_revision=edit["source_revision"],
+                           sha256="original-pack-png")
+                old = dict(raw, library_revision="v1", sha256=edit["input_sha256"])
+                if "source_attribution" in edit:
+                    old.update(attribution=edit["source_attribution"], credit_title=edit["credit_title"],
+                               contribution_url=edit["contribution_url"],
+                               contribution_rights_url=edit["contribution_rights_url"])
+                result, = packs._apply_reviewed_support_removals([old])
+                self.assertEqual(result["sha256"], edit["sha256"])
+                self.assertEqual(result["source_prepared_sha256"], old["sha256"])
+                self.assertNotEqual(result["pixel_sha256"], old["pixel_sha256"])
+                self.assertEqual(result["scientific_name"], old["scientific_name"])
+                self.assertEqual(result["id"], old["id"])
+                self.assertEqual(result["rights"], old["rights"])
+                self.assertEqual(result["rights_url"], old["rights_url"])
+                self.assertEqual(result["rights"], "Public domain" if key == "sora-audubon-233-left" else "CC BY-SA 4.0")
+                self.assertEqual(result["subject_geometry"]["polygons"], [])
+                with Image.open(packs.asset_path(result, Path("."))) as image:
+                    for field in ("rights", "rights_url", "source_url", "changes", "attribution"):
+                        self.assertEqual(image.text[field], result[field])
+                    alpha = image.getchannel("A")
+                    self.assertEqual(alpha.getextrema(), (0, 255))
+                    left, top, right, bottom = alpha.point(lambda x: 255 if x >= 32 else 0).getbbox()
+                    self.assertGreater(min(left, top, image.width - right, image.height - bottom), 0)
+                newer = dict(old, sha256="other-edition")
+                self.assertEqual(packs._apply_reviewed_support_removals([newer, result]), [newer, result])
+                self.assertEqual(packs._apply_reviewed_support_removals([dict(old, pixel_sha256="wrong")]), [])
+                upstream, = packs._apply_reviewed_support_removals([raw])
+                self.assertEqual(upstream["sha256"], result["sha256"])
+                self.assertEqual(upstream["attribution"], result["attribution"])
+                if key == "sora-audubon-233-left":
+                    import artwork_library
+                    self.assertIn("bill", upstream["changes"])
+                    self.assertIn("University of Pittsburgh", upstream["attribution"])
+                    self.assertNotIn("BY-SA", upstream["attribution"])
+                    artwork_library._verify_png(packs.asset_path(upstream, Path(".")).read_bytes(), upstream)
+
+    def test_bundled_cutouts_preserve_source_and_contribution_credits_with_or_without_library(self):
+        import artwork_library
+        import render
+
+        directory = packs.REGISTRY.parents[1]
+        originals = {a["id"]: a for a in json.loads((directory / "manifest.json").read_text())["assets"]}
+        edits = {a["id"]: a for a in json.loads(packs.BUNDLED_REMOVALS.read_text())["assets"]}
+        self.assertEqual(set(edits), {"mountain-chickadee-fuertes", "great-horned-owl-audubon",
+                                      "american-crow-audubon", "lesser-goldfinch-brooks-male"})
+        with tempfile.TemporaryDirectory() as cache:
+            local = {a["id"]: a for a in render.catalogue(directory, cache)}
+            self.assertEqual(list(local), list(originals))
+            self.assertEqual({k for k, a in originals.items() if a["sha256"] != local[k]["sha256"]}, set(edits))
+            for key, edit in edits.items():
+                with self.subTest(artwork=key):
+                    original = originals[key]
+                    released = dict(original, sha256=edit["input_sha256"], prior_file_sha256=original["sha256"],
+                                    library_revision="v1", pack_id="federfunk-artwork",
+                                    attribution=edit["source_attribution"], pixel_sha256=edit["source_pixel_sha256"],
+                                    credit_title=edit.get("credit_title", original["title"]), contribution_url=edit["contribution_url"],
+                                    contribution_rights_url=edit["contribution_rights_url"])
+                    with patch.object(artwork_library, "installed", return_value={key: released}):
+                        downloaded = next(a for a in render.catalogue(directory, cache) if a["id"] == key)
+                    for result in (local[key], downloaded):
+                        self.assertEqual(result["sha256"], edit["sha256"])
+                        self.assertEqual(result["rights"], original["rights"])
+                        self.assertEqual(result["rights_url"], original["rights_url"])
+                        if key == "lesser-goldfinch-brooks-male":
+                            self.assertIn("CC BY 2.0", result["rights"])
+                            self.assertIn("plate 18", result["credit_title"])
+                            self.assertIn("Smithsonian Libraries", result["attribution"])
+                        self.assertEqual(result["contribution_rights_url"], "https://creativecommons.org/licenses/by/4.0/")
+                        self.assertNotIn("BY-SA", result["attribution"])
+                        artwork_library._verify_png(packs.asset_path(result, directory).read_bytes(), result)
+                        self.assertEqual(result["subject_geometry"]["sha256"], edit["sha256"])
+                    for source in (original, released):
+                        other = dict(source, sha256="different")
+                        self.assertEqual(packs.reviewed_bundled_assets([other], directory), [other])
+                        self.assertEqual(packs.reviewed_bundled_assets([source], Path(cache)), [source])
+
+
 class SupportRemovalTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

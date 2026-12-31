@@ -15,8 +15,9 @@ Cooper's Hawk, Northern Flicker, House Finch and Western Tanager.
 Each cutout was compared on white against its complete historical source plate
 on 2026-10-14. Review records identify the figure, pose, retained perch, known
 limitations, source-file SHA-256 and decoded RGBA SHA-256. The upstream images
-contain existing digital restoration and pale paper halos. This implementation
-does not paint, generate, erase or reconstruct anatomy. Paired Peregrine Falcon,
+contain existing digital restoration and pale paper halos. The source download
+preserves those pixels. Some figures have separately reviewed bird-only edits
+for display, described below. Paired Peregrine Falcon,
 Mourning Dove and White-breasted Nuthatch images were reviewed and excluded from
 this pack because one entry should represent one bird silhouette. The Northern
 Flicker depicts the yellow-shafted form, without asserting local subspecies.
@@ -72,13 +73,14 @@ They do not import Fugleramme's edited artwork or inherit its editing credits.
 .venv/bin/python artwork_packs.py audubon-public-domain-reviewed
 ```
 
-Only provenance and vector contours are stored in Git. The installer downloads
+The source pack stores provenance and vector contours in Git. The installer downloads
 the two hash-pinned original JPEG plates into the external cache, then applies
 `audubon-contours.json` using `contour_artwork.py`. It changes alpha, bounding
 crop and final image size only. The original pigments, poses and visible
 anatomy remain; hidden feathers or toes are not reconstructed. The Pine
 Siskins retain the cones held by their toes. Bird-only sizing excludes those
-cones and any retained ground or vegetation.
+cones and any retained ground or vegetation. After verification the display
+can apply the separate reviewed Sora repair described below.
 
 For an existing download, `--source-directory PATH` reads `8756366.jpg` and
 `8775325.jpg`. The originals total about 117 MB; allow at least 1 GB of available
@@ -107,7 +109,8 @@ both its source-file and RGBA pixel hashes and retains its historical source
 link, artist group, attribution, rights and dated review.
 
 The admitted choices were inspected individually at full size and together on
-paper. Alternate files containing multiple birds were rejected; the pack uses
+paper. A later review found a second bird in the Black-crowned Night Heron
+source. The display adaptation isolates the foreground adult. The pack uses
 single-bird alternatives for Barn Swallow, Common Loon, Pine Grosbeak, Bushtit,
 Greater White-fronted Goose and Peregrine Falcon. Mourning Dove, Say's Phoebe
 and White-throated Sparrow remain missing because their reviewed upstream
@@ -126,27 +129,51 @@ attribution links are pinned to the same upstream commit.
 
 ## Bird-only adaptations
 
-The owner requested removal of the supports/scenery from Brown Creeper,
-Greater White-fronted Goose and Ring-necked Pheasant on 2026-10-27.
-`support-removals-reviewed.json` records those three PNG adaptations in
-`edits/`, including the exact edit prompts, original source/pixel hashes,
-output file/pixel hashes, dated visual reviews and CC BY-SA change notices.
-The built-in image editor removed the creeper's trunk, the goose's rock/ground,
-and the pheasant's stump, surrounding plants and background female. These are
-AI-assisted edits; exact source pigments and recreated edge details are not
-represented as untouched historical artwork.
+The Brown Creeper, Greater White-fronted Goose and Ring-necked Pheasant
+were isolated on 2026-10-27. On 2026-12-30 the perched Common Raven lost its
+log and leaves, and the Wild Turkey lost its ground and vegetation. Parts
+of the turkey's toes behind the leaves were reconstructed. The flying
+Raven is a separate illustration and remains unchanged.
+
+The second review on 2026-12-30 removed scenery from the Black-crowned Night
+Heron, Broad-tailed Hummingbird, Common Loon, Peregrine Falcon and Tundra Swan.
+It also removed prominent perches from 17 drawings. The built-in image editor
+reconstructed some toes and feather details where wood or foliage obscured the
+bird. Fine markings and colors can vary from the historical prints.
+
+The final review on 2026-12-30 cleaned the edges of the Audubon American Crow
+and leaning male House Finch, the Brooks male Lesser Goldfinch, the Pine
+Grosbeak, Ruby-crowned Kinglet and Violet-green Swallow. The walking female
+Sora uses plate 233 as a reference for the reconstructed lower bill and throat.
+These seven AI-assisted edits preserve the original selection IDs.
+
+Both registries include the exact prompts, original and edited checksums,
+change notices and dated visual reviews. The PNGs in `edits/` carry credits.
+
+- `support-removals-reviewed.json` records 29 adaptations of Fugleramme
+  illustrations under CC BY-SA 4.0 and one edit of the public-domain Sora.
+- `bundled-support-removals-reviewed.json` records the Mountain Chickadee by
+  Fuertes, Great Horned Owl and American Crow by Audubon, and Lesser Goldfinch
+  by Allan Brooks. The Brooks scan retains its CC BY 2.0 credit to the
+  Biodiversity Heritage Library and Smithsonian Libraries. These four edits
+  work with either the original bundled files or the credited library.
+
+CC BY 4.0 covers original contributions to the Sora and bundled cutouts.
+Their historical source illustrations remain in the public domain.
 
 Installing the original source pack still opts in. The read path verifies each
 unchanged source image and then uses its reviewed adaptation under the same
 stable asset ID, preserving saved artwork selections and catalogue counts.
+For a downloaded library, only a file matching the adaptation's recorded
+`input_sha256` receives the replacement. Previously corrected files and
+other releases with different pixels keep their own artwork and credits.
 Unrelated images remain unchanged. The original cache is retained, and a
 missing, corrupt or mismatched adaptation is excluded from selection. The
 dashboard and exported artwork credits disclose the editing method and retain
 the original artist, source and share-alike terms.
 
-The earlier pheasant source review was incorrect: it is left-facing and its
-source contains a background female. The source record now states that, and
-the displayed adaptation contains the foreground male alone.
+The source for the Ring-necked Pheasant shows a left-facing male and a
+background female. The displayed adaptation contains the foreground male alone.
 
 ## Flying-bird illustrations
 

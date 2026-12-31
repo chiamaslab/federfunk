@@ -57,9 +57,18 @@ def publish_reason(previous, candidate, settings):
     shown_before, shown_after = _shown(before), _shown(after)
     if shown_before.keys() != shown_after.keys():
         return "selection"
+    # Corrections can retain both the artwork ID and its orientation. Compare
+    # only rendered drawings so credit-only changes never wake the panel.
+    def artwork_pixels(state):
+        return {a["id"]: a["pixel_sha256"] for a in state.get("artwork_credits", [])
+                if a.get("id") and a.get("pixel_sha256")}
+
+    prior_pixels, new_pixels = artwork_pixels(previous), artwork_pixels(candidate)
     for name, bird in shown_after.items():
         earlier = shown_before[name]
+        key = bird.get("artwork_id")
         if (bird.get("artwork_id") != earlier.get("artwork_id")
+                or prior_pixels.get(key) != new_pixels.get(key)
                 or bool(bird.get("artwork_mirrored")) != bool(earlier.get("artwork_mirrored"))):
             return "artwork"
         if settings.get("show_names") and bird.get("common_name") != earlier.get("common_name"):
