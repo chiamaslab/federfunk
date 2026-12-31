@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heard Today · Build a BirdNET-Go E Ink frame | FederFunk</title>
+  <meta name="description" content="Build a battery-powered bird frame with BirdNET-Go, an ESP32-S3 and a 13.3-inch color E Ink screen. Includes photos, commands, a flowchart and a printable guide.">
+  <meta name="theme-color" content="#faf9f4">
+  <meta property="og:title" content="Heard Today · The FederFunk build guide">
+  <meta property="og:description" content="Turn the bird calls outside your window into a changing natural history print.">
+  <meta property="og:image" content="https://chiamaslab.github.io/federfunk/build/shelf.jpg">
+  <link rel="icon" type="image/png" href="build/finch.png">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#guide">Skip to the build guide</a>
+  <header class="wrap mast">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true">
+        <path d="M2 15v3m6-9v15m6-21v26m6-19v12m6-15v18m6-12v7m6-5v2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+      </svg>
+      FederFunk
+    </a>
+    <nav aria-label="Project">
+      <a href="#guide">Build guide</a>
+      <a href="https://chiamaslab.github.io/federfunk-artwork/">Illustrations <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/chiamaslab/federfunk">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div class="intro">
+        <p class="kicker">Naturalist edition</p>
+        <h1>Heard <em>Today</em></h1>
+        <p class="lead">Build a color E Ink frame that shows the birds you hear outside. BirdNET-Go identifies their calls and FederFunk turns the day’s discoveries into an illustrated print.</p>
+        <div class="actions">
+          <a class="button primary" href="#parts">Start building <span aria-hidden="true">↓</span></a>
+          <a class="button" href="Heard-Today-Build-Guide.pdf" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download PDF
+          </a>
+        </div>
+        <div class="specimens" aria-label="Examples from the illustration library">
+          <figure><img src="build/chickadee.png" alt=""><figcaption>Black-capped Chickadee</figcaption></figure>
+          <figure><img src="build/finch.png" alt=""><figcaption>House Finch</figcaption></figure>
+          <figure><img src="build/goldfinch.png" alt=""><figcaption>American Goldfinch</figcaption></figure>
+        </div>
+      </div>
+      <figure class="gallery">
+        <a href="build/shelf.jpg" class="zoom"><img fetchpriority="high" src="build/shelf.jpg" alt="Finished gold Heard Today frame on a shelf by the window"></a>
+        <figcaption>
+          <span aria-live="polite"><b>01 / 03</b> <span>The finished frame</span></span>
+          <div class="arrows" hidden>
+            <button type="button" aria-label="Previous project photo">←</button>
+            <button type="button" aria-label="Next project photo">→</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div id="guide" class="wrap guide">
+      <aside>
+        <nav aria-label="On this page" id="contents">
+          <p class="kicker">In this guide</p>
+          <a href="#how-it-works">How it works</a>
+          <a href="#parts">What you’ll need</a>
+          <a href="#server">Start the server</a>
+          <a href="#display">Program the display</a>
+          <a href="#frame">Cut the mat and assemble</a>
+          <a href="#names">Add bird names</a>
+          <a href="#battery">Check battery life</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <a class="print-link" href="Heard-Today-Build-Guide.pdf">Printable guide <span>PDF · 6 pages ↗</span></a>
+      </aside>
+      <article>
+        <section id="how-it-works">
+          <h2>How a call becomes a picture</h2>
+          <p class="opening">A house finch sings outside. At the next update, a drawing of the finch joins today’s picture. The more often your microphone hears it, the larger its drawing can grow.</p>
+          <figure class="diagram">
+            <a class="zoom" href="build/how-it-works.svg"><img src="build/how-it-works.svg" width="1080" height="372" alt="Microphone to BirdNET-Go to FederFunk on a Pi or in a container. The battery powers the ESP32-S3, which fetches the picture over Wi-Fi and updates the E Ink display."></a>
+            <figcaption>Two programs run at the listening station. One small board drives the frame. <a href="build/how-it-works.svg">Open full diagram</a></figcaption>
+          </figure>
+          <h3>At the listening station</h3>
+          <p><a href="https://github.com/tphakala/birdnet-go">BirdNET-Go</a> listens through the microphone and identifies species. The <strong>FederFunk Naturalist server</strong> reads the day’s counts, finds the matching illustrations and arranges the picture. It also serves the dashboard you’ll open on your phone. Both programs can run on one Raspberry Pi or in the same Linux container.</p>
+          <h3>On the back of the frame</h3>
+          <p>The <strong>ESP32-S3</strong> is the small Wi-Fi controller. It wakes up, reports the battery level and asks for the latest picture. It refreshes the screen if needed, then goes back to sleep. E Ink keeps the picture visible between updates. The audio stays at the listening station.</p>
+        </section>
+
+        <section id="parts">
+          <h2>What you’ll need</h2>
+          <dl class="parts">
+            <div><dt>Listening station</dt><dd>A microphone and a working <a href="https://github.com/tphakala/birdnet-go#readme">BirdNET-Go installation</a>. Check that you can see detections there before starting.</dd></div>
+            <div><dt>Display kit</dt><dd>The <a href="https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6">Waveshare ESP32-S3-ePaper-13.3E6</a> with its 13.3-inch six-color display, controller and ribbon cable.</dd></div>
+            <div><dt>Power</dt><dd>A <a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry">protected rechargeable lithium battery</a> compatible with the board’s charger and two-pin MX1.25 battery socket.</dd></div>
+            <div><dt>Frame and mat</dt><dd><a href="https://www.amazon.com/dp/B0DHGC2LWX">This gold frame</a> worked well. I cut my own mat to fit the picture. Gather mat board, paper, a ruler, a mat cutter and mounts for the controller and battery.</dd></div>
+            <div><dt>Setup</dt><dd>2.4 GHz Wi-Fi, a USB-C data cable and a computer with Git and Python 3.10 or newer. The commands use macOS or Linux. See the <a href="https://github.com/chiamaslab/federfunk#quick-start-without-an-agent">Windows notes</a> for other command paths.</dd></div>
+          </dl>
+          <p>Curious about the artwork before you buy hardware? <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#try-it">Try the sample dashboard</a> on your computer with no microphone or display attached.</p>
+        </section>
+
+        <section id="server">
+          <p class="kicker">Step 01 · Listening station</p>
+          <h2>Start the server</h2>
+          <p>Open a terminal on the computer running BirdNET-Go. If you already have the project, start in its <code>naturalist</code> folder and skip the first two lines.</p>
+          <pre><code>git clone https://github.com/chiamaslab/federfunk.git
+cd federfunk/naturalist
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt</code></pre>
+          <p>Find this computer’s local IP address in your network settings. Replace <code>FRAME_HOST</code> with that address throughout this guide. Change <code>America/Denver</code> to your time zone, run the command and leave the terminal open.</p>
+          <pre><code>.venv/bin/python server.py --birdnet http://127.0.0.1:8080 \
+  --bind 0.0.0.0 --timezone America/Denver \
+  --dashboard-url http://FRAME_HOST:8001/</code></pre>
+          <p><code>127.0.0.1</code> means the computer or container running the command. If BirdNET-Go is in a separate container, replace the address after <code>--birdnet</code> with one the server can reach. Keep port 8001 on your trusted network. The dashboard has no login.</p>
+          <h3>Check it on your phone</h3>
+          <p>On home Wi-Fi, open <code>http://FRAME_HOST:8001/</code>. Look for today’s birds or “Listening for visitors” on a quiet day.</p>
+          <p>Under <strong>Schedule</strong>, set <strong>Sun location &amp; time zone</strong>. For an evening test, turn off <strong>Pause overnight</strong>. Select <strong>Apply changes</strong> to save. You can restore the pause after testing.</p>
+          <p>Once you’re happy with the preview, keep the server running across restarts. The <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#try-it">Naturalist setup notes</a> cover the Debian service installer.</p>
+        </section>
+
+        <section id="display">
+          <p class="kicker">Step 02 · ESP32-S3</p>
+          <h2>Program the display</h2>
+          <p>Test the screen before cutting the mat. Disconnect USB and the battery. Check the ribbon contacts, seat the cable squarely and close the latch. Keep the factory switch settings. The <a href="https://github.com/chiamaslab/federfunk#large-display-wiring">13.3-inch kit</a> needs no jumper wires.</p>
+          <p>Verify the battery plug’s polarity against the <a href="https://files.waveshare.com/wiki/ESP32-S3-ePaper-13.3E6/ESP32-S3-ePaper-Driver-Board.pdf">board schematic</a> before using the socket marked <strong>BAT</strong>. The adjacent <strong>SPK</strong> socket is for a speaker. Connect the USB data cable.</p>
+          <details><summary>Testing on USB without a battery?</summary><p>Set <code>batteryInstalled</code> to <code>false</code> in <a href="https://github.com/chiamaslab/federfunk/blob/main/src/BatteryConfig.h">src/BatteryConfig.h</a> before building. Set it back to <code>true</code> and upload again once the battery is fitted.</p></details>
+          <h3>Set up the programming tools</h3>
+          <p>On the computer connected by USB, open a second terminal in the <code>federfunk</code> folder. If it’s a different computer, clone the project there first.</p>
+          <pre><code>python3 scripts/bootstrap.py
+.venv/bin/pio device list</code></pre>
+          <p>Edit <code>src/BirdDisplayConfig.h</code>. Set <code>wifiSsid</code> and <code>wifiPassword</code> to your network name and password. Set <code>largeImageUrl</code> to the full address below, using the same host you tested on your phone. Keep the configuration file and compiled firmware private.</p>
+          <pre><code>http://FRAME_HOST:8001/api/v1/display/current_large.bin</code></pre>
+          <h3>Check the board and upload</h3>
+          <p>Replace <code>YOUR_PORT</code> with the ESP32’s USB JTAG/serial port from the device list. Check the memory first.</p>
+          <pre><code>.venv/bin/python -m esptool --chip esp32s3 --port YOUR_PORT flash_id</code></pre>
+          <p>This build uses an ESP32-S3-WROOM-2-N32R16V with <strong>32 MB flash and 16 MB PSRAM</strong>. If yours differs, <a href="https://github.com/chiamaslab/federfunk#select-the-display">check the profile</a> before uploading. Include <code>-e esp32-s3-13in3e6</code> to select the large screen.</p>
+          <pre><code>.venv/bin/pio run -e esp32-s3-13in3e6 -t upload --upload-port YOUR_PORT
+.venv/bin/pio device monitor --port YOUR_PORT --baud 115200 --dtr 0 --rts 0</code></pre>
+          <p class="check"><strong>Look for a picture.</strong> During active hours the monitor should show a 960,000-byte download, <code>E-paper refresh complete.</code> and a sleep message. Allow about 25 seconds for the refresh. The USB port disappears during sleep.</p>
+        </section>
+
+        <section id="frame">
+          <p class="kicker">Step 03 · Assembly</p>
+          <h2>Cut the mat and fit the frame</h2>
+          <p>The <a href="https://www.amazon.com/dp/B0DHGC2LWX">gold frame in these photos</a> worked well with a hand-cut mat. Test the opening with paper so the mat sits evenly around the picture.</p>
+          <div class="pair" id="assembly-photos">
+            <figure><a class="zoom" href="build/front.jpg"><img loading="lazy" src="build/front.jpg" width="1050" height="1400" alt="Front of the gold frame with the mat, illustrations and QR code"></a><figcaption><b>Front</b> Keep the title and QR code visible.</figcaption></figure>
+            <figure><a class="zoom" href="build/back.jpg"><img loading="lazy" src="build/back.jpg" width="1050" height="1400" alt="Blue ESP32-S3 on the backing, with the ribbon and battery beside the folding stand"></a><figcaption><b>Back</b> Keep the USB-C port accessible.</figcaption></figure>
+          </div>
+          <ol>
+            <li><strong>Set the orientation.</strong> In the dashboard, choose <strong>Portrait</strong> and select <strong>Apply changes</strong>. If the image is upside down, use <strong>Rotate display 180°</strong> if available, or turn the loose panel. Wait for the next update before marking the opening.</li>
+            <li><strong>Make a paper template.</strong> Trace the frame backing for the outside edge. Center the window on the picture because the glass borders are uneven. The <a href="https://files.waveshare.com/wiki/13.3inch%20e-Paper%20HAT%2B/13.3inch_e-Paper_%28E%29_user_manual.pdf">active screen</a> measures about 202.8 × 270.4 mm in portrait. Choose the cut size from your test fit.</li>
+            <li><strong>Check the corners.</strong> Lay the template over the picture. Leave the white border around the QR code and try scanning it. Transfer the opening to mat board and cut away from the screen.</li>
+            <li><strong>Fit the backing.</strong> Disconnect USB and the battery. Remove the panel before cutting a smooth slot for the ribbon. Support the screen evenly. Route the ribbon without creases. Leave clearance under the board, reconnect the ribbon and secure the battery clear of the stand and clips.</li>
+            <li><strong>Test on the shelf.</strong> Reconnect the battery and leave USB-C accessible for charging. Check the dashboard for a fresh battery reading after the next wake.</li>
+          </ol>
+        </section>
+
+        <section id="names">
+          <p class="kicker">Dashboard</p>
+          <h2>Add bird names</h2>
+          <p>Scan the frame’s QR code or open <code>http://FRAME_HOST:8001/</code> on home Wi-Fi. Under <strong>Make it yours</strong>, turn on <strong>Bird names</strong>. The three thumbnails preview your changes.</p>
+          <figure><a class="zoom" href="build/names.png"><img loading="lazy" src="build/names.png" width="1940" height="1494" alt="Sample dashboard showing the Bird names switch enabled, with labels for a chickadee, a waxwing and a finch"></a><figcaption>The three most frequently heard species in the sample data, with names turned on.</figcaption></figure>
+          <p>Scroll down and select <strong>Apply changes</strong>. The frame receives the new picture at its next scheduled wake. If it’s resting overnight, the change waits until morning.</p>
+          <p>Use the same switches to add scientific names or detection counts. A count tells you how often the software heard that species. One bird can account for many detections.</p>
+        </section>
+        <section id="battery">
+          <p class="kicker">Dashboard</p>
+          <h2>Check battery life</h2>
+          <p>Open <strong>Battery</strong>, expand <strong>Battery history</strong> and choose the last 30 days or the last 7 days. Each dot is a reading sent by the frame when it woke up.</p>
+          <div class="pair">
+            <figure><a class="zoom" href="build/battery-30.png"><img loading="lazy" src="build/battery-30.png" width="816" height="1016" alt="30 days of battery history, 393 readings ending at 53 percent"></a><figcaption><b>30 days</b> The jump in the middle shows a recharge. Gold dots mark charging readings.</figcaption></figure>
+            <figure><a class="zoom" href="build/battery-7.png"><img loading="lazy" src="build/battery-7.png" width="816" height="1016" alt="7 days of battery history, 91 readings from 81 to 53 percent"></a><figcaption><b>7 days</b> The reading fell from 81% to 53%. The gaps between groups are overnight pauses.</figcaption></figure>
+          </div>
+          <h3>What the estimate means</h3>
+          <p>Both views show the same check-in on December 30, 2026. At <strong>53% (3.78 V)</strong>, the dashboard estimated <strong>6–13 more days to the 5% warning</strong>. Some versions forecast to 15%. This estimate reflects the recent voltage trend. Actual time between charges varies.</p>
+          <p>The dashboard needs at least eight consistent readings spanning six hours, with enough decline to calculate a range. Charging or a long gap can reset the forecast.</p>
+          <h3>Choose how often to check</h3>
+          <p>Under <strong>Schedule</strong>, set <strong>Check every</strong> and select <strong>Apply changes</strong>. The default is 30 minutes. This frame used 60 minutes and paused overnight. A longer interval means fewer Wi-Fi connections and a longer wait for new birds.</p>
+        </section>
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <details><summary>The dashboard works but the screen is blank</summary><p>Check the active schedule, 2.4 GHz Wi-Fi and <code>largeImageUrl</code>. The frame needs the full HTTP picture address ending in <code>.bin</code>. See <a href="#display">Program the display</a>.</p></details>
+          <details><summary>A species is missing from the collage</summary><p>Open <strong>Illustration library</strong> to check for a matching drawing. A species can appear in the counts even without artwork. <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#download-the-reviewed-illustration-library">Add more illustrations</a>.</p></details>
+          <details><summary>The USB port disappeared</summary><p>This is normal during sleep. To upload again, hold <strong>BOOT</strong>, tap <strong>RESET</strong>, release <strong>BOOT</strong> and list the ports again.</p></details>
+          <details><summary>The picture hasn’t changed</summary><p>Check the latest battery timestamp and the active schedule. The frame can report a fresh reading and skip a refresh if the picture is unchanged.</p></details>
+          <p><a href="https://github.com/chiamaslab/federfunk#troubleshooting">Firmware troubleshooting</a> · <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist">Dashboard reference</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>FederFunk <em>Naturalist edition</em></p>
+      <a href="#top">Back to top ↑</a>
+      <small>Based on <a href="https://github.com/tschmid/federfunk">Thomas Schmid’s FederFunk</a>. Historical illustrations from Cassin’s plate 13 and Louis Agassiz Fuertes. <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist/artwork#sources-and-attribution">Artwork credits</a> · <a href="https://github.com/chiamaslab/federfunk/blob/main/docs/build-instructions.md">Markdown guide</a></small>
+    </div>
+  </footer>
+</body>
+</html>
