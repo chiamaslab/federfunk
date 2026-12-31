@@ -24,7 +24,7 @@ A house finch sings outside. A microphone picks up the call, BirdNET-Go identifi
 - **Display** — The [Waveshare ESP32-S3-ePaper-13.3E6](https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6) kit with its six-color panel, controller board and ribbon cable. This guide uses the 13.3-inch version.
 - **Power** — A [protected rechargeable lithium battery](https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry) compatible with the board's charger and two-pin MX1.25 **BAT** socket. Verify the plug's polarity against the [board schematic](https://files.waveshare.com/wiki/ESP32-S3-ePaper-13.3E6/ESP32-S3-ePaper-Driver-Board.pdf) before connecting it. The adjacent **SPK** socket is for a speaker.
 - **Frame** — Choose a frame that holds a 9 × 12 inch print or larger. [Here’s the one I used](https://www.amazon.com/dp/B0DHGC2LWX). You'll also need mat board, paper for a test opening, a ruler, a mat cutter and a way to secure the board and battery to the backing.
-- **Setup** — A 2.4 GHz Wi-Fi network, a USB-C **data** cable, and a computer with Git and Python 3.10 or newer. The commands below use a macOS or Linux terminal. [Windows command substitutions](../README.md#quick-start) are in the firmware guide.
+- **Setup** — A 2.4 GHz Wi-Fi network, a USB-C **data** cable, and a computer with Git and Python 3.10 or newer. The commands below use a macOS or Linux terminal. [Windows command substitutions](firmware.md#quick-start) are in the firmware guide.
 
 ## 1. Get the picture working in a browser
 
@@ -58,7 +58,7 @@ For a permanent installation, keep the server running across restarts. The [Natu
 
 ## 2. Load the program onto the ESP32
 
-Test the display before fitting the mat. With USB and battery disconnected, seat the ribbon squarely, check the contacts and close the latch. Keep the factory switch positions on this board. See [large display wiring](../README.md#large-display-wiring) if the panel is already assembled.
+Test the display before fitting the mat. With USB and battery disconnected, seat the ribbon squarely, check the contacts and close the latch. Keep the factory switch positions on this board. See [large display wiring](firmware.md#large-display-wiring) if the panel is already assembled.
 
 Connect the verified battery and the USB data cable. For a USB-only test with no battery attached, set `batteryInstalled` to `false` in [BatteryConfig.h](../src/BatteryConfig.h) before building. Set it back to `true` and upload again when you fit the battery.
 
@@ -77,7 +77,7 @@ Replace `YOUR_PORT` in the commands below with the ESP32's USB JTAG/serial port 
 .venv/bin/python -m esptool --chip esp32s3 --port YOUR_PORT flash_id
 ```
 
-The photographed board is an **ESP32-S3-WROOM-2-N32R16V** with **32 MB flash and 16 MB PSRAM**. If yours differs, [check the profile](../README.md#select-the-display) before proceeding. The default build targets a smaller screen, so include `-e esp32-s3-13in3e6`.
+The photographed board is an **ESP32-S3-WROOM-2-N32R16V** with **32 MB flash and 16 MB PSRAM**. If yours differs, [check the profile](firmware.md#select-the-display) before proceeding. The default build targets a smaller screen, so include `-e esp32-s3-13in3e6`.
 
 ```sh
 .venv/bin/pio run -e esp32-s3-13in3e6 -t upload --upload-port YOUR_PORT
@@ -133,4 +133,4 @@ At **53% (3.78 V)**, the dashboard estimated **6–13 more days to the 5% warnin
 | No USB port when you want to upload | Hold **BOOT**, tap **RESET**, then release **BOOT**. List the ports again. |
 | The picture stays the same | Check the latest battery timestamp and schedule. The board can check in and skip a refresh if the picture hasn't changed. |
 
-See [firmware troubleshooting](../README.md#troubleshooting) for cable, memory and display errors.
+See [firmware troubleshooting](firmware.md#troubleshooting) for cable, memory and display errors.

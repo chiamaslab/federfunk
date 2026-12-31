@@ -94,7 +94,7 @@
             <div><dt>Display kit</dt><dd>The <a href="https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6">Waveshare ESP32-S3-ePaper-13.3E6</a> with its 13.3-inch six-color display, controller and ribbon cable.</dd></div>
             <div><dt>Power</dt><dd>A <a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry">protected rechargeable lithium battery</a> compatible with the board’s charger and two-pin MX1.25 battery socket.</dd></div>
             <div><dt>Frame and mat</dt><dd>Choose a frame that holds a 9 × 12 inch print or larger. <a href="https://www.amazon.com/dp/B0DHGC2LWX">Here’s the one I used</a>. Gather mat board, paper, a ruler, a mat cutter and mounts for the controller and battery.</dd></div>
-            <div><dt>Setup</dt><dd>2.4 GHz Wi-Fi, a USB-C data cable and a computer with Git and Python 3.10 or newer. The commands use macOS or Linux. See the <a href="https://github.com/chiamaslab/federfunk#quick-start">Windows notes</a> for other command paths.</dd></div>
+            <div><dt>Setup</dt><dd>2.4 GHz Wi-Fi, a USB-C data cable and a computer with Git and Python 3.10 or newer. The commands use macOS or Linux. See the <a href="https://github.com/chiamaslab/federfunk/blob/main/docs/firmware.md#quick-start">Windows notes</a> for other command paths.</dd></div>
           </dl>
           <p>Curious about the artwork before you buy hardware? <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#try-it">Try the sample dashboard</a> on your computer with no microphone or display attached.</p>
         </section>
@@ -121,7 +121,7 @@ python3 -m venv .venv
         <section id="display">
           <p class="kicker">Step 02 · ESP32-S3</p>
           <h2>Program the display</h2>
-          <p>Test the screen before cutting the mat. Disconnect USB and the battery. Check the ribbon contacts, seat the cable squarely and close the latch. Keep the factory switch settings. The <a href="https://github.com/chiamaslab/federfunk#large-display-wiring">13.3-inch kit</a> needs no jumper wires.</p>
+          <p>Test the screen before cutting the mat. Disconnect USB and the battery. Check the ribbon contacts, seat the cable squarely and close the latch. Keep the factory switch settings. The <a href="https://github.com/chiamaslab/federfunk/blob/main/docs/firmware.md#large-display-wiring">13.3-inch kit</a> needs no jumper wires.</p>
           <p>Verify the battery plug’s polarity against the <a href="https://files.waveshare.com/wiki/ESP32-S3-ePaper-13.3E6/ESP32-S3-ePaper-Driver-Board.pdf">board schematic</a> before using the socket marked <strong>BAT</strong>. The adjacent <strong>SPK</strong> socket is for a speaker. Connect the USB data cable.</p>
           <details><summary>Testing on USB without a battery?</summary><p>Set <code>batteryInstalled</code> to <code>false</code> in <a href="https://github.com/chiamaslab/federfunk/blob/main/src/BatteryConfig.h">src/BatteryConfig.h</a> before building. Set it back to <code>true</code> and upload again once the battery is fitted.</p></details>
           <h3>Set up the programming tools</h3>
@@ -133,7 +133,7 @@ python3 -m venv .venv
           <h3>Check the board and upload</h3>
           <p>Replace <code>YOUR_PORT</code> with the ESP32’s USB JTAG/serial port from the device list. Check the memory first.</p>
           <pre><code>.venv/bin/python -m esptool --chip esp32s3 --port YOUR_PORT flash_id</code></pre>
-          <p>This build uses an ESP32-S3-WROOM-2-N32R16V with <strong>32 MB flash and 16 MB PSRAM</strong>. If yours differs, <a href="https://github.com/chiamaslab/federfunk#select-the-display">check the profile</a> before uploading. Include <code>-e esp32-s3-13in3e6</code> to select the large screen.</p>
+          <p>This build uses an ESP32-S3-WROOM-2-N32R16V with <strong>32 MB flash and 16 MB PSRAM</strong>. If yours differs, <a href="https://github.com/chiamaslab/federfunk/blob/main/docs/firmware.md#select-the-display">check the profile</a> before uploading. Include <code>-e esp32-s3-13in3e6</code> to select the large screen.</p>
           <pre><code>.venv/bin/pio run -e esp32-s3-13in3e6 -t upload --upload-port YOUR_PORT
 .venv/bin/pio device monitor --port YOUR_PORT --baud 115200 --dtr 0 --rts 0</code></pre>
           <p class="check"><strong>Look for a picture.</strong> During active hours the monitor should show a 960,000-byte download, <code>E-paper refresh complete.</code> and a sleep message. Allow about 25 seconds for the refresh. The USB port disappears during sleep.</p>
@@ -185,7 +185,7 @@ python3 -m venv .venv
           <details><summary>A species is missing from the collage</summary><p>Open <strong>Illustration library</strong> to check for a matching drawing. A species can appear in the counts even without artwork. <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#download-the-reviewed-illustration-library">Add more illustrations</a>.</p></details>
           <details><summary>The USB port disappeared</summary><p>This is normal during sleep. To upload again, hold <strong>BOOT</strong>, tap <strong>RESET</strong>, release <strong>BOOT</strong> and list the ports again.</p></details>
           <details><summary>The picture hasn’t changed</summary><p>Check the latest battery timestamp and the active schedule. The frame can report a fresh reading and skip a refresh if the picture is unchanged.</p></details>
-          <p><a href="https://github.com/chiamaslab/federfunk#troubleshooting">Firmware troubleshooting</a> · <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist">Dashboard reference</a></p>
+          <p><a href="https://github.com/chiamaslab/federfunk/blob/main/docs/firmware.md#troubleshooting">Firmware troubleshooting</a> · <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist">Dashboard reference</a></p>
         </section>
       </article>
     </div>
