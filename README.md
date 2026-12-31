@@ -1,30 +1,49 @@
-# FederFunk 🐦📡
+<h1 align="center">FederFunk</h1>
 
-*Your backyard, on the air.*
+<p align="center"><em>Heard Today</em> &nbsp;·&nbsp; A color E Ink picture frame for the birds you hear outside.</p>
+
+<h3 align="center">
+  <a href="docs/build-instructions.md">Read the build instructions</a>
+  &nbsp; · &nbsp;
+  <a href="docs/Heard-Today-Build-Guide.pdf">Open the PDF guide</a>
+</h3>
+
+<p align="center">
+  <a href="docs/build/shelf.jpg"><img src="docs/build/shelf.jpg" width="32%" alt="The finished Heard Today frame on a shelf by the window"></a>
+  <a href="docs/build/front.jpg"><img src="docs/build/front.jpg" width="32%" alt="Close-up of the illustrated E Ink display and hand-cut mat"></a>
+  <a href="docs/build/back.jpg"><img src="docs/build/back.jpg" width="32%" alt="The ESP32-S3 board, ribbon cable and rechargeable battery on the back"></a>
+</p>
+
+A house finch sings outside. At the next update, a drawing of the finch joins
+today’s picture. The more often you hear a species, the larger its illustration
+can grow.
+
+[BirdNET-Go](https://github.com/tphakala/birdnet-go) identifies calls from a
+microphone. The **Naturalist server** on the same Raspberry Pi or in a Linux
+container turns the day’s detections into a picture. The battery-powered ESP32-S3
+fetches it over Wi-Fi. The screen holds the image while the board sleeps.
 
 ## Naturalist edition
 
-Based on [Thomas Schmid’s FederFunk](https://github.com/tschmid/federfunk), this edition adds a [naturalist print and dashboard](naturalist/README.md):
-historical bird illustrations, portrait compositions sized by detection
-frequency, optional names/counts/QR links, and persistent web controls backed
-by BirdNET-Go. The companion keeps the existing large-display image endpoint.
+The [13.3-inch build](docs/build-instructions.md) uses a
+[gold picture frame](https://www.amazon.com/dp/B0DHGC2LWX) with a hand-cut mat.
+The web dashboard lets you change the layout, show bird names and check the battery
+without taking the frame off the shelf.
 
-[Browse the 89 bird and bat illustrations](https://chiamaslab.github.io/federfunk-artwork/),
-[download the artwork and credits](https://github.com/chiamaslab/federfunk-artwork),
-or [install selected species on your server](naturalist/README.md#download-the-reviewed-illustration-library).
+[![The FederFunk dashboard with Bird names enabled and a labeled collage of three species](docs/build/names.png)](docs/build-instructions.md#add-bird-names)
 
-It also adds [unused-audio shutdown](docs/sleep-power.md) for the integrated
-13.3-inch board. Both firmware builds and host tests pass; the reduction from
-the reported 11 mA sleep baseline still requires a physical current measurement.
+**Explore the build** &nbsp; [How it works](docs/build-instructions.md#how-a-call-becomes-a-picture) · [Frame and mat](docs/build-instructions.md#3-cut-the-mat-and-fit-the-frame) · [Battery life](docs/build-instructions.md#check-battery-life) · [Dashboard settings](naturalist/README.md)
 
-Bring your backyard birds to life on color e-paper. FederFunk combines
-German *Feder* (feather) and *Funk* (radio): a little wireless window into
-the birds outside.
+**Illustrations** &nbsp; [Browse 89 birds and bats](https://chiamaslab.github.io/federfunk-artwork/) · [Install artwork](naturalist/README.md#download-the-reviewed-illustration-library) · [Downloads and credits](https://github.com/chiamaslab/federfunk-artwork)
 
-ESP32-S3 firmware for two Waveshare E Ink Spectra 6 displays. It joins Wi-Fi,
-downloads a JPEG or a packed six-color frame over HTTP, refreshes only when
-the displayed pixels change, and then deep-sleeps for the configured interval
-(30 minutes by default; adjustable through the companion dashboard).
+## Firmware reference
+
+Based on [Thomas Schmid’s FederFunk](https://github.com/tschmid/federfunk),
+the firmware supports two Waveshare six-color displays. The Naturalist server
+targets the **13.3-inch** model. Both profiles can fetch a JPEG or a packed
+image from a compatible HTTP server and skip unchanged pictures.
+
+[Quick start](#quick-start-without-an-agent) · [Choose a display](#select-the-display) · [Configure](#configure) · [Build and upload](#build-and-upload) · [Sleep power](docs/sleep-power.md) · [Troubleshooting](#troubleshooting)
 
 ## Start with your agent
 
@@ -399,9 +418,10 @@ and no Wi-Fi settings should be placed there. Generated `.bin` files are
 ignored by Git.
 
 Once the pattern appears correctly, switch to your own bird-image URL and
-rebuild. FederFunk is the **display client**; it doesn't include a camera,
-bird detector, or image compositor. Any reachable HTTP server that produces
-the documented JPEG or packed-frame format can supply images.
+rebuild. The ESP32 firmware is the **display client**. The
+[Naturalist server](naturalist/README.md) composes illustrations from
+BirdNET-Go detections for the 13.3-inch display. Any reachable HTTP server
+that produces the documented JPEG or packed-frame format can supply images.
 
 From a computer on the same Wi-Fi network, put an 800×480 (small) or
 1600×1200 (large) baseline JPEG in a

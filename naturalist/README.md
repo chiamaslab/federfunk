@@ -5,6 +5,12 @@ white space, and optional names, counts and a small dashboard QR code. The
 companion runs beside BirdNET-Go. The existing ESP32 image URL and packed
 six-color protocol continue to work.
 
+**[Build the complete “Heard Today” frame](../docs/build-instructions.md)**
+for a walkthrough of the microphone, server and 13.3-inch display. The guide
+includes [a photo of the rear mounting](../docs/build/back.jpg),
+[the bird names switch](../docs/build-instructions.md#add-bird-names)
+and [battery history screenshots](../docs/build-instructions.md#check-battery-life).
+
 ## Try it
 
 From this directory, with Python 3.10 or newer:
@@ -117,9 +123,18 @@ Credits and saved print data record the displayed reflection separately from
 the unchanged source hashes. Daily history keeps its original saved images,
 and overnight changes wait for the next active window.
 
+## Frame mat and image margins
+
+The [gold frame used for this build](https://www.amazon.com/dp/B0DHGC2LWX)
+worked well with a hand-cut mat. Test the window with paper first. See the
+[front and back photos and fitting steps](../docs/build-instructions.md#3-cut-the-mat-and-fit-the-frame)
+before cutting. The photographed installation leaves 8.45 mm at each side and 10.48 mm
+at the top and bottom for artwork placement. These are image margins.
+Measure the opening on your own screen, especially around the QR code.
+
 ## Update interval and power savings
 
-Under Schedule, **Update every** offers 30, 60 or 120 minutes and Custom
+Under Schedule, **Check every** offers 30, 60 or 120 minutes and Custom
 (5–720 whole minutes). The project default is 30 minutes; the owner selected
 60 minutes for this installation. This is
 the display's sleep interval; it does not change the companion's BirdNET polling

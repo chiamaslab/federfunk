@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 372" width="1080" height="372" role="img" aria-labelledby="title desc">
+  <title id="title">From bird call to picture frame</title>
+  <desc id="desc">The microphone sends sound to BirdNET-Go. The FederFunk server on the same Raspberry Pi or in a container reads species and counts and builds a picture. A phone or computer changes settings. The battery powers the ESP32-S3, which checks in over Wi-Fi, reports its battery level, downloads a changed picture and updates the E Ink display over a ribbon cable.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #344e42; text-anchor: middle }
+    .heading { font: bold 22px Arial, sans-serif; fill: #233d32 }
+    .place { font: 25px Georgia, serif; fill: #274838 }
+    .label { font-size: 17px }
+    .gold { fill: #795322 }
+    .icon, .flow, .power { fill: none; stroke: #41664e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+    .power { stroke: #996920 }
+    .flow, .power { stroke-width: 2.6 }
+  </style>
+  <rect width="1080" height="372" fill="#fffefa"/>
+  <rect x="192" y="12" width="326" height="348" rx="14" fill="#eaf0e7" stroke="#b1c4b4"/>
+  <rect x="732" y="12" width="336" height="348" rx="14" fill="#f6eddb" stroke="#cfaf75"/>
+  <text class="place" x="355" y="50">Raspberry Pi or container</text>
+  <text class="place gold" x="900" y="50">Picture frame</text>
+  <g fill="#fff" stroke="#b1c4b4">
+    <rect x="210" y="73" width="290" height="91" rx="8"/>
+    <rect x="210" y="246" width="290" height="94" rx="8"/>
+  </g>
+  <g fill="#fffefa" stroke="#cfaf75">
+    <rect x="750" y="73" width="126" height="91" rx="8"/>
+    <rect x="891" y="73" width="159" height="91" rx="8"/>
+    <rect x="750" y="246" width="300" height="94" rx="8"/>
+  </g>
+  <!-- Audio and settings enter the two services independently. -->
+  <g class="icon">
+    <rect x="55" y="77" width="24" height="42" rx="12"/>
+    <path d="M47 107a20 20 0 0 0 40 0M67 127v11m-11 0h22M56 92h7m-7 8h7"/>
+    <rect x="39" y="259" width="56" height="40" rx="4"/>
+    <path d="M40 269h54M48 264h1m6 0h1m-6 15h34m-34 10h34"/>
+    <path stroke-width="5" d="M59 277v4m15 6v4"/>
+  </g>
+  <text x="75" y="165">Microphone</text>
+  <text x="77" y="326">Web browser</text>
+  <path class="flow" d="M106 118h101m-9-6 9 6-9 6M108 284h99m-9-6 9 6-9 6"/>
+  <text x="151" y="103" class="label">Audio</text>
+  <text x="151" y="269" class="label">Settings</text>
+  <text x="355" y="112" class="heading">BirdNET-Go</text>
+  <text x="355" y="141">Identifies calls · port 8080</text>
+  <path class="flow" d="M259 166v77m-6-9 6 9 6-9"/>
+  <text x="371" y="211">Species and counts</text>
+  <text x="355" y="285" class="heading">FederFunk server</text>
+  <text x="355" y="314">Draws the picture · port 8001</text>
+  <!-- The frame initiates the request. -->
+  <g class="icon">
+    <path d="M595 117q30-28 60 0m-51 10q21-19 42 0m-32 10q11-10 22 0"/>
+    <circle cx="625" cy="146" r="2.5" fill="#41664e"/>
+  </g>
+  <text x="625" y="183" class="heading">Wi-Fi</text>
+  <text x="625" y="236" class="label">Request + battery level</text>
+  <path class="flow" d="M747 258H503m9-6-9 6 9 6M503 301h244m-9-6 9 6-9 6"/>
+  <text x="625" y="330" class="label">Picture if changed</text>
+  <g class="power">
+    <rect x="790" y="94" width="42" height="21" rx="3"/>
+    <path d="M836 101v7m-39-4h6m16 0h6m-3-3v6"/>
+    <path d="M813 166v77m-6-9 6 9 6-9"/>
+  </g>
+  <text x="813" y="145" class="gold">Battery</text>
+  <text x="853" y="211" class="label gold">Power</text>
+  <text x="971" y="112" class="heading">13.3″ E Ink</text>
+  <text x="971" y="141">Six colors</text>
+  <path class="flow" d="M1023 243v-76m-6 9 6-9 6 9"/>
+  <text x="965" y="211" class="label">Ribbon</text>
+  <text x="900" y="285" class="heading">ESP32-S3</text>
+  <text x="900" y="314">Wakes, checks, then sleeps</text>
+</svg>
