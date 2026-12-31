@@ -230,10 +230,10 @@ same catalogue.
 [Search the gallery](https://chiamaslab.github.io/federfunk-artwork/) or
 [browse the artwork repository](https://github.com/chiamaslab/federfunk-artwork).
 The downloader pins version 1.0.0 to keep existing offline caches usable.
-The companion applies the [32 corrections in v1.1.2](https://chiamaslab.github.io/federfunk-artwork/#updated)
-to matching originals at display time. The full collection contains 80 bird
-illustrations covering 63 species and nine bats. Each transparent PNG carries
-source and credit metadata.
+The companion applies reviewed edits to matching originals at display time.
+The library contains 80 bird illustrations and nine bat illustrations,
+covering 72 species in total. Each transparent PNG includes its source
+and credits.
 Choose **one** command on the machine running the companion, from this
 directory, using its Python environment.
 
