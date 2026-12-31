@@ -3,9 +3,9 @@
 <p align="center"><em>Heard Today</em> &nbsp;·&nbsp; A color E Ink picture frame for the birds you hear outside.</p>
 
 <h3 align="center">
-  <a href="docs/build-instructions.md">Read the build instructions</a>
+  <a href="https://chiamaslab.github.io/federfunk/">Build instructions (HTML)</a>
   &nbsp; · &nbsp;
-  <a href="docs/Heard-Today-Build-Guide.pdf">Open the PDF guide</a>
+  <a href="https://chiamaslab.github.io/federfunk/Heard-Today-Build-Guide.pdf">Printable guide (PDF)</a>
 </h3>
 
 <p align="center">
@@ -25,14 +25,16 @@ fetches it over Wi-Fi. The screen holds the image while the board sleeps.
 
 ## Naturalist edition
 
-The [13.3-inch build](docs/build-instructions.md) uses a
+The [13.3-inch build](https://chiamaslab.github.io/federfunk/#parts) uses a
 [gold picture frame](https://www.amazon.com/dp/B0DHGC2LWX) with a hand-cut mat.
 The web dashboard lets you change the layout, show bird names and check the battery
 without taking the frame off the shelf.
 
-[![The FederFunk dashboard with Bird names enabled and a labeled collage of three species](docs/build/names.png)](docs/build-instructions.md#add-bird-names)
+[![The FederFunk dashboard with Bird names enabled and a labeled collage of three species](docs/build/names.png)](https://chiamaslab.github.io/federfunk/#names)
 
-**Explore the build** &nbsp; [How it works](docs/build-instructions.md#how-a-call-becomes-a-picture) · [Frame and mat](docs/build-instructions.md#3-cut-the-mat-and-fit-the-frame) · [Battery life](docs/build-instructions.md#check-battery-life) · [Dashboard settings](naturalist/README.md)
+**Explore the build** &nbsp; [How it works](https://chiamaslab.github.io/federfunk/#how-it-works) · [Frame and mat](https://chiamaslab.github.io/federfunk/#frame) · [Battery life](https://chiamaslab.github.io/federfunk/#battery) · [Dashboard settings](naturalist/README.md)
+
+**In this repository** &nbsp; [Markdown instructions](docs/build-instructions.md) · [PDF copy](docs/Heard-Today-Build-Guide.pdf)
 
 **Illustrations** &nbsp; [Browse 89 birds and bats](https://chiamaslab.github.io/federfunk-artwork/) · [Install artwork](naturalist/README.md#download-the-reviewed-illustration-library) · [Downloads and credits](https://github.com/chiamaslab/federfunk-artwork)
 

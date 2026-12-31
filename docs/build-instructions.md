@@ -1,5 +1,7 @@
 # Build a “Heard Today” bird frame
 
+[Read the illustrated HTML guide](https://chiamaslab.github.io/federfunk/) · [Download the printable PDF](https://chiamaslab.github.io/federfunk/Heard-Today-Build-Guide.pdf)
+
 A house finch sings outside. A microphone picks up the call, BirdNET-Go identifies it, and a drawing of the finch joins today's picture. If the finch keeps singing, its drawing can grow larger. One bird can account for many detections.
 
 <p align="center">
