@@ -7,8 +7,8 @@ The normal firmware and build configuration are unchanged.
 From the repository root, after bootstrap:
 
 ```sh
-.venv/bin/pio run -c platformio.hardware-test.ini
-.venv/bin/pio run -c platformio.hardware-test.ini -t upload --upload-port YOUR_PORT
+.venv/bin/pio run -c tests/platformio.hardware-test.ini
+.venv/bin/pio run -c tests/platformio.hardware-test.ini -t upload --upload-port YOUR_PORT
 .venv/bin/pio device monitor --port YOUR_PORT --baud 115200 --dtr 0 --rts 0
 ```
 
@@ -53,8 +53,8 @@ the configured production firmware afterward:
 To isolate the Arduino hardware SPI transport, build the same test with:
 
 ```sh
-.venv/bin/pio run -c platformio.hardware-test.ini -e esp32-s3-13in3e6-bitbang-test
-.venv/bin/pio run -c platformio.hardware-test.ini -e esp32-s3-13in3e6-bitbang-test -t upload --upload-port YOUR_PORT
+.venv/bin/pio run -c tests/platformio.hardware-test.ini -e esp32-s3-13in3e6-bitbang-test
+.venv/bin/pio run -c tests/platformio.hardware-test.ini -e esp32-s3-13in3e6-bitbang-test -t upload --upload-port YOUR_PORT
 ```
 
 This environment substitutes `tests/hardware-bitbang/SPI.h` for Arduino's SPI
@@ -80,5 +80,5 @@ without changing the production driver's timing. The same BUSY checks and
 power cleanup apply; it makes one refresh attempt and leaves USB awake.
 
 ```sh
-.venv/bin/pio run -c platformio.hardware-test.ini -e esp32-s3-13in3e6-settle-test -t upload --upload-port YOUR_PORT
+.venv/bin/pio run -c tests/platformio.hardware-test.ini -e esp32-s3-13in3e6-settle-test -t upload --upload-port YOUR_PORT
 ```

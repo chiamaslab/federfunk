@@ -45,36 +45,17 @@ the firmware supports two Waveshare six-color displays. The Naturalist server
 targets the **13.3-inch** model. Both profiles can fetch a JPEG or a packed
 image from a compatible HTTP server and skip unchanged pictures.
 
-[Quick start](#quick-start-without-an-agent) · [Choose a display](#select-the-display) · [Configure](#configure) · [Build and upload](#build-and-upload) · [Sleep power](docs/sleep-power.md) · [Troubleshooting](#troubleshooting)
+[Quick start](#quick-start) · [Choose a display](#select-the-display) · [Configure](#configure) · [Build and upload](#build-and-upload) · [Sleep power](docs/sleep-power.md) · [Troubleshooting](#troubleshooting)
 
-## Start with your agent
+<a name="quick-start-without-an-agent"></a>
 
-Give your coding agent this repository's URL and this prompt:
+## Quick start
 
-> Set up FederFunk from https://github.com/chiamaslab/federfunk on the ESP32
-> connected to my computer.
-> Read README.md and AGENTS.md first. Identify my board and display, install
-> the build tools, keep my Wi-Fi credentials private, configure an image URL,
-> build the correct profile, flash the board, and verify a complete refresh
-> and deep sleep from the serial log. If I don't have an image server yet,
-> use the included test-frame generator. Ask me only for settings or physical
-> actions you can't obtain or perform yourself.
+You’ll need a supported ESP32-S3 display, a USB **data** cable, Git, Python 3.10
+or newer and 2.4 GHz Wi-Fi. The first setup downloads the build tools.
+Make sure the frame can reach your image server over Wi-Fi.
 
-The agent playbook is in [AGENTS.md](AGENTS.md). It explains the supported
-hardware, how to verify flash/PSRAM before choosing a profile, how to provision
-local settings, which commands to run, and what counts as a successful setup.
-Agents can handle software setup, image checks, building, flashing, and logs.
-You still need to identify the physical screen, provide network settings, and
-occasionally press BOOT/RESET if the board is asleep.
-
-Requirements: a supported display/ESP32-S3, a USB **data** cable, a computer
-with Git and Python 3.10 or newer, Internet access for the first toolchain
-download, and a 2.4 GHz Wi-Fi network. The ESP32 and image server need to be
-able to reach each other on the network.
-
-## Quick start without an agent
-
-Clone this repository and bootstrap from the checkout:
+Open a terminal and run these commands.
 
 ```sh
 git clone https://github.com/chiamaslab/federfunk.git
@@ -82,16 +63,17 @@ cd federfunk
 python3 scripts/bootstrap.py
 ```
 
-This installs PlatformIO in a project-local `.venv`, keeps its toolchain
-cache in ignored `.pio/core`, creates the ignored
-`src/BirdDisplayConfig.h` from the example **only if it does not exist**, and
-enables the credential-check commit hook when no other hook setup is present.
-Existing Wi-Fi settings are preserved. On Windows, use `python` instead of
-`python3`; commands below use `.venv/Scripts/pio.exe` instead of
-`.venv/bin/pio`.
+The setup script installs PlatformIO in `.venv`, stores its tools in
+`.pio/core` and enables the credential check if you have no custom Git hooks.
+It creates `src/BirdDisplayConfig.h` only if the file is missing, preserving
+any existing Wi-Fi settings.
 
-Edit `src/BirdDisplayConfig.h` locally to set your SSID/password and image
-URL. Choose the profile in the table below, then run:
+**Windows users** can run `python` in place of `python3` and
+`.venv/Scripts/pio.exe` in place of `.venv/bin/pio`.
+
+Enter your Wi-Fi name, password and image URL in `src/BirdDisplayConfig.h`.
+[Choose your display](#select-the-display) and identify its USB port before
+uploading. The commands below use the integrated 13.3-inch board.
 
 ```sh
 .venv/bin/pio device list
@@ -100,12 +82,12 @@ URL. Choose the profile in the table below, then run:
 .venv/bin/pio device monitor --port YOUR_PORT --baud 115200 --dtr 0 --rts 0
 ```
 
-These commands target the integrated 13.3-inch board. For the 7.3-inch HAT,
-replace `esp32-s3-13in3e6` with `esp32-s3`. Replace `YOUR_PORT` with the actual
-device listed by PlatformIO (for example `/dev/cu.usbmodem…` on macOS,
-`/dev/ttyACM0` on Linux, or `COM3` on Windows). Don't select a Bluetooth port.
-The agent should verify the chip and memory rather than picking the first
-port it sees. See [troubleshooting](#troubleshooting) if the USB port is absent.
+For the 7.3-inch HAT, replace `esp32-s3-13in3e6` with `esp32-s3`.
+Replace `YOUR_PORT` with the ESP32’s USB port from the list, such as
+`/dev/cu.usbmodem…` on macOS, `/dev/ttyACM0` on Linux or `COM3` on Windows.
+[Check the board’s flash size](https://chiamaslab.github.io/federfunk/#display)
+before uploading to the 13.3-inch board. If the USB port is missing, see
+[troubleshooting](#troubleshooting).
 
 On the first run, watch for a successful download, frame validation,
 `E-paper refresh complete.`, and `Sleeping for 30 minutes.` The display keeps
@@ -517,11 +499,13 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/check_private_config.py
 ```
 
-GitHub Actions builds both firmware profiles with placeholder settings and
-runs the host tests. It does not publish firmware binaries.
+GitHub Actions runs the [tests](tests/) and builds both firmware profiles
+with placeholder settings. To test the 13.3-inch panel without Wi-Fi or a
+server, follow the [offline hardware test](tests/hardware/README.md).
 
 ## Credits
 
-Display initialization sequences are adapted from Waveshare's examples;
-see [LICENSE.waveshare](LICENSE.waveshare) for their permission notice.
-JPEG decoding uses [JPEGDEC](https://github.com/bitbank2/JPEGDEC).
+The display drivers use initialization sequences from
+[Waveshare](src/LICENSE.waveshare). The audio power controls use register
+sequences from [Espressif](src/LICENSE.espressif). JPEG decoding uses
+[JPEGDEC](https://github.com/bitbank2/JPEGDEC).

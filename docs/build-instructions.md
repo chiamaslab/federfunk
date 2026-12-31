@@ -24,7 +24,7 @@ A house finch sings outside. A microphone picks up the call, BirdNET-Go identifi
 - **Display** — The [Waveshare ESP32-S3-ePaper-13.3E6](https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6) kit with its six-color panel, controller board and ribbon cable. This guide uses the 13.3-inch version.
 - **Power** — A [protected rechargeable lithium battery](https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry) compatible with the board's charger and two-pin MX1.25 **BAT** socket. Verify the plug's polarity against the [board schematic](https://files.waveshare.com/wiki/ESP32-S3-ePaper-13.3E6/ESP32-S3-ePaper-Driver-Board.pdf) before connecting it. The adjacent **SPK** socket is for a speaker.
 - **Frame** — [This gold picture frame](https://www.amazon.com/dp/B0DHGC2LWX) worked well. **I cut my own mat** to fit the screen. You'll also need mat board, paper for a test opening, a ruler, a mat cutter and a way to secure the board and battery to the backing.
-- **Setup** — A 2.4 GHz Wi-Fi network, a USB-C **data** cable, and a computer with Git and Python 3.10 or newer. The commands below use a macOS or Linux terminal. [Windows command substitutions](../README.md#quick-start-without-an-agent) are in the firmware guide.
+- **Setup** — A 2.4 GHz Wi-Fi network, a USB-C **data** cable, and a computer with Git and Python 3.10 or newer. The commands below use a macOS or Linux terminal. [Windows command substitutions](../README.md#quick-start) are in the firmware guide.
 
 ## 1. Get the picture working in a browser
 

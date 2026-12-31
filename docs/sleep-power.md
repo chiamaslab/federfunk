@@ -114,7 +114,7 @@ and [ETA6098 datasheet](https://www.eta-semi.com/wp-content/uploads/2022/03/ETA6
   hold/release ordering and `gpio_deep_sleep_hold_en()` for ESP32-S3.
 
 The two register sequences are adapted from Espressif's Apache-2.0 licensed
-drivers; attribution and license are included in `LICENSE.espressif`.
+drivers. See the [Espressif attribution and license](../src/LICENSE.espressif).
 
 ## Automated checks
 

@@ -57,6 +57,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PlatformIO
-        run: python -m pip install -r requirements-dev.txt
+        run: python -m pip install -r scripts/requirements-dev.txt
       - name: Build with placeholder configuration
         run: pio run -e ${{ matrix.environment }}

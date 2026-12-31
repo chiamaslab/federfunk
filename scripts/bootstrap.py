@@ -17,7 +17,7 @@ def main():
     if not python.exists():
         subprocess.run([sys.executable, "-m", "venv", str(environment)], check=True)
     subprocess.run(
-        [str(python), "-m", "pip", "install", "-r", str(root / "requirements-dev.txt")],
+        [str(python), "-m", "pip", "install", "-r", str(root / "scripts" / "requirements-dev.txt")],
         check=True,
     )
 

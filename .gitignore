@@ -6,6 +6,9 @@
 .vscode/ipch/
 src/BirdDisplayConfig.h
 
+# Local coding assistant instructions.
+/AGENTS.md
+
 # Local settings and secrets.
 .env
 .env.*
