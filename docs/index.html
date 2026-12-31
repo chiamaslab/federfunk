@@ -48,7 +48,7 @@
         </div>
       </div>
       <figure class="gallery">
-        <a href="build/shelf.jpg" class="zoom"><img fetchpriority="high" src="build/shelf.jpg" alt="Finished gold Heard Today frame on a shelf by the window"></a>
+        <a href="build/shelf.jpg" class="zoom"><img fetchpriority="high" src="build/shelf.jpg" alt="Finished Heard Today frame on a shelf by the window"></a>
         <figcaption>
           <span aria-live="polite"><b>01 / 03</b> <span>The finished frame</span></span>
           <div class="arrows" hidden>
@@ -93,7 +93,7 @@
             <div><dt>Listening station</dt><dd>A microphone and a working <a href="https://github.com/tphakala/birdnet-go#readme">BirdNET-Go installation</a>. Check that you can see detections there before starting.</dd></div>
             <div><dt>Display kit</dt><dd>The <a href="https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6">Waveshare ESP32-S3-ePaper-13.3E6</a> with its 13.3-inch six-color display, controller and ribbon cable.</dd></div>
             <div><dt>Power</dt><dd>A <a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry">protected rechargeable lithium battery</a> compatible with the board’s charger and two-pin MX1.25 battery socket.</dd></div>
-            <div><dt>Frame and mat</dt><dd><a href="https://www.amazon.com/dp/B0DHGC2LWX">This gold frame</a> worked well. I cut my own mat to fit the picture. Gather mat board, paper, a ruler, a mat cutter and mounts for the controller and battery.</dd></div>
+            <div><dt>Frame and mat</dt><dd>Choose a frame that holds a 9 × 12 inch print or larger. <a href="https://www.amazon.com/dp/B0DHGC2LWX">Here’s the one I used</a>. Gather mat board, paper, a ruler, a mat cutter and mounts for the controller and battery.</dd></div>
             <div><dt>Setup</dt><dd>2.4 GHz Wi-Fi, a USB-C data cable and a computer with Git and Python 3.10 or newer. The commands use macOS or Linux. See the <a href="https://github.com/chiamaslab/federfunk#quick-start">Windows notes</a> for other command paths.</dd></div>
           </dl>
           <p>Curious about the artwork before you buy hardware? <a href="https://github.com/chiamaslab/federfunk/tree/main/naturalist#try-it">Try the sample dashboard</a> on your computer with no microphone or display attached.</p>
@@ -142,9 +142,10 @@ python3 -m venv .venv
         <section id="frame">
           <p class="kicker">Step 03 · Assembly</p>
           <h2>Cut the mat and fit the frame</h2>
-          <p>The <a href="https://www.amazon.com/dp/B0DHGC2LWX">gold frame in these photos</a> worked well with a hand-cut mat. Test the opening with paper so the mat sits evenly around the picture.</p>
+          <p>I used a 9 × 12 inch frame and cut my own mat. That’s about as small as I’d go. Choose a larger frame if you’d like a wider border.</p>
+          <p>Check the space inside the frame before buying. The <a href="https://files.waveshare.com/wiki/13.3inch%20e-Paper%20HAT%2B/13.3inch_e-Paper_%28E%29_user_manual.pdf#page=6">full panel</a> measures <strong>208.8 × 284.7 mm</strong> (8.22 × 11.21 inches) in portrait. Leave room for the ribbon cable.</p>
           <div class="pair" id="assembly-photos">
-            <figure><a class="zoom" href="build/front.jpg"><img loading="lazy" src="build/front.jpg" width="1050" height="1400" alt="Front of the gold frame with the mat, illustrations and QR code"></a><figcaption><b>Front</b> Keep the title and QR code visible.</figcaption></figure>
+            <figure><a class="zoom" href="build/front.jpg"><img loading="lazy" src="build/front.jpg" width="1050" height="1400" alt="Front of the frame with the mat, illustrations and QR code"></a><figcaption><b>Front</b> Keep the title and QR code visible.</figcaption></figure>
             <figure><a class="zoom" href="build/back.jpg"><img loading="lazy" src="build/back.jpg" width="1050" height="1400" alt="Blue ESP32-S3 on the backing, with the ribbon and battery beside the folding stand"></a><figcaption><b>Back</b> Keep the USB-C port accessible.</figcaption></figure>
           </div>
           <ol>

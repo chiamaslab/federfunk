@@ -25,8 +25,9 @@ fetches it over Wi-Fi. The screen holds the image while the board sleeps.
 
 ## Naturalist edition
 
-The [13.3-inch build](https://chiamaslab.github.io/federfunk/#parts) uses a
-[gold picture frame](https://www.amazon.com/dp/B0DHGC2LWX) with a hand-cut mat.
+The [13.3-inch display](https://chiamaslab.github.io/federfunk/#parts) fits
+a 9 × 12 inch picture frame with a hand-cut mat. A larger frame gives you
+a wider border.
 The web dashboard lets you change the layout, show bird names and check the battery
 without taking the frame off the shelf.
 

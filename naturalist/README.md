@@ -125,8 +125,8 @@ and overnight changes wait for the next active window.
 
 ## Frame mat and image margins
 
-The [gold frame used for this build](https://www.amazon.com/dp/B0DHGC2LWX)
-worked well with a hand-cut mat. Test the window with paper first. See the
+I cut my own mat for a 9 × 12 inch frame. A larger frame leaves more room
+for the mat. Test the window with paper first. See the
 [front and back photos and fitting steps](../docs/build-instructions.md#3-cut-the-mat-and-fit-the-frame)
 before cutting. The photographed installation leaves 8.45 mm at each side and 10.48 mm
 at the top and bottom for artwork placement. These are image margins.

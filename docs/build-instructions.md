@@ -5,7 +5,7 @@
 A house finch sings outside. A microphone picks up the call, BirdNET-Go identifies it, and a drawing of the finch joins today's picture. If the finch keeps singing, its drawing can grow larger. One bird can account for many detections.
 
 <p align="center">
-  <a href="build/shelf.jpg"><img src="build/shelf.jpg" width="375" alt="The finished gold frame on a shelf by the window, showing three birds under the title Heard Today"></a>
+  <a href="build/shelf.jpg"><img src="build/shelf.jpg" width="375" alt="The finished frame on a shelf by the window, showing three birds under the title Heard Today"></a>
 </p>
 
 **Already have a working frame?** Jump to [adding bird names](#add-bird-names) or [checking battery life](#check-battery-life).
@@ -23,7 +23,7 @@ A house finch sings outside. A microphone picks up the call, BirdNET-Go identifi
 - **Listening station** — A microphone feeding a working BirdNET-Go installation. If you're starting from scratch, [set up BirdNET-Go](https://github.com/tphakala/birdnet-go#readme) and confirm you can see detections there first.
 - **Display** — The [Waveshare ESP32-S3-ePaper-13.3E6](https://docs.waveshare.com/ESP32-S3-ePaper-13.3E6) kit with its six-color panel, controller board and ribbon cable. This guide uses the 13.3-inch version.
 - **Power** — A [protected rechargeable lithium battery](https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry) compatible with the board's charger and two-pin MX1.25 **BAT** socket. Verify the plug's polarity against the [board schematic](https://files.waveshare.com/wiki/ESP32-S3-ePaper-13.3E6/ESP32-S3-ePaper-Driver-Board.pdf) before connecting it. The adjacent **SPK** socket is for a speaker.
-- **Frame** — [This gold picture frame](https://www.amazon.com/dp/B0DHGC2LWX) worked well. **I cut my own mat** to fit the screen. You'll also need mat board, paper for a test opening, a ruler, a mat cutter and a way to secure the board and battery to the backing.
+- **Frame** — Choose a frame that holds a 9 × 12 inch print or larger. [Here’s the one I used](https://www.amazon.com/dp/B0DHGC2LWX). You'll also need mat board, paper for a test opening, a ruler, a mat cutter and a way to secure the board and battery to the backing.
 - **Setup** — A 2.4 GHz Wi-Fi network, a USB-C **data** cable, and a computer with Git and Python 3.10 or newer. The commands below use a macOS or Linux terminal. [Windows command substitutions](../README.md#quick-start) are in the firmware guide.
 
 ## 1. Get the picture working in a browser
@@ -88,9 +88,13 @@ The photographed board is an **ESP32-S3-WROOM-2-N32R16V** with **32 MB flash and
 
 ## 3. Cut the mat and fit the frame
 
+I used a 9 × 12 inch frame and cut my own mat. That’s about as small as I’d go. Choose a larger frame if you’d like a wider border.
+
+Check the space inside the frame before buying. The [full panel](https://files.waveshare.com/wiki/13.3inch%20e-Paper%20HAT%2B/13.3inch_e-Paper_%28E%29_user_manual.pdf#page=6) measures **208.8 × 284.7 mm** (8.22 × 11.21 inches) in portrait. Leave room for the ribbon cable.
+
 | Front | Back |
 | --- | --- |
-| [![Gold frame and hand-cut mat with the title and lower-right QR code visible](build/front.jpg)](build/front.jpg) | [![The ribbon passes through a slot in the backing to the blue ESP32 board. The battery sits beside the folding stand.](build/back.jpg)](build/back.jpg) |
+| [![Frame and hand-cut mat with the title and lower-right QR code visible](build/front.jpg)](build/front.jpg) | [![The ribbon passes through a slot in the backing to the blue ESP32 board. The battery sits beside the folding stand.](build/back.jpg)](build/back.jpg) |
 | Check the title, illustration edges and white space around the QR code. | The ribbon passes through the backing. The USB-C port faces the open side of the board. |
 
 1. **Find the visible picture.** Choose **Portrait** under **Orientation**. If the image is upside down, turn on **Rotate display 180°**. Select **Apply changes** and wait for the next update. On older versions without the switch, turn the loose panel to put the title at the top.
