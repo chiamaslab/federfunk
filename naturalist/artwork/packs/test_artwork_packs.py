@@ -209,7 +209,11 @@ class ReleasedCutoutTests(unittest.TestCase):
     def test_only_original_released_pixels_receive_the_new_reviewed_cutouts(self):
         edits = {a["id"]: a for a in json.loads(packs.SUPPORT_REMOVALS.read_text())["assets"]}
         source = {a["id"]: a for p in packs.registered_packs() for a in p["assets"]}
-        self.assertEqual(len(edits), 30)
+        self.assertEqual(len(edits), 31)
+        self.assertEqual(
+            {key for key, edit in edits.items() if edit["scientific_name"] == "Piranga ludoviciana"},
+            {"fugleramme-piranga-ludoviciana"},
+        )
         for key, edit in edits.items():
             if not edit.get("input_sha256"):
                 continue  # The first three edits shipped in the original release.

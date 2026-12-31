@@ -230,7 +230,7 @@ same catalogue.
 [Search the gallery](https://chiamaslab.github.io/federfunk-artwork/) or
 [browse the artwork repository](https://github.com/chiamaslab/federfunk-artwork).
 The downloader pins version 1.0.0 to keep existing offline caches usable.
-The companion applies the [31 corrections in v1.1.1](https://chiamaslab.github.io/federfunk-artwork/#updated)
+The companion applies the [32 corrections in v1.1.2](https://chiamaslab.github.io/federfunk-artwork/#updated)
 to matching originals at display time. The full collection contains 80 bird
 illustrations covering 63 species and nine bats. Each transparent PNG carries
 source and credit metadata.
@@ -268,7 +268,7 @@ An earlier pack or bundled image remains available as a fallback. Remove
 the external `library` subdirectory to uninstall the downloaded collection.
 
 When sharing a print, retain the source credits, license links, notices and
-changes. See the [per-image terms](https://github.com/chiamaslab/federfunk-artwork/blob/v1.1.1/LICENSE.md).
+changes. See the [per-image terms](https://github.com/chiamaslab/federfunk-artwork/blob/v1.1.2/LICENSE.md).
 The dashboard, `/credits` and exported PNGs carry attribution. Keep the
 corresponding credit with any export that loses metadata.
 

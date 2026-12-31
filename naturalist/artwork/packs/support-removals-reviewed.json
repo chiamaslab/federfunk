@@ -885,6 +885,37 @@
         "reviewed_pixel_sha256": "dc0a43afc407efd283a95adae1855b7cbb02e51e1108f5df335768affae1520a",
         "reviewed_sha256": "50a7f2037661fd21b9210f16437ec27508f93fd15c711872dead87a8b0895ea8"
       }
+    },
+    {
+      "id": "fugleramme-piranga-ludoviciana",
+      "scientific_name": "Piranga ludoviciana",
+      "file": "edits/fugleramme-piranga-ludoviciana-clean.png",
+      "source_pack": "fugleramme-classic-reviewed",
+      "source_revision": "33b943b41222b980f7bde913f3453028ea401fe7",
+      "source_sha256": "2672861fefecb87d3afe47cc7bacb2dcc087c5f791d439cc31f4d99d1acac4f8",
+      "source_pixel_sha256": "1ca572e01a18198f4bc63e77d3849e6664d597a820e9bec683bd5f8718bc78b9",
+      "input_sha256": "c106b527bc4dfd713c2ccaf3096a2df0516581504f1c71bddd2a32e789b366db",
+      "sha256": "4bf9a16ddc33ca0346f4526789db5bf05ce72110a135983002467dd1779eac24",
+      "pixel_sha256": "2a2ad3fd71c0fce3a77bd64e591024d59924d01ebfe72223086d624654cd8d8f",
+      "width": 1734,
+      "height": 907,
+      "variant": "Audubon · male · bird only (edited)",
+      "editor_credit": "FederFunk / chiamaslab, 2026-12-30. AI-assisted edge cleanup and support removal with OpenAI image editing. Adaptation under CC BY-SA 4.0.",
+      "changes": "Fugleramme cut out and digitally restored the historical illustration. FederFunk made an AI-assisted edit on 2026-12-30. Removed the diagonal twig and cream paper border around the male Western Tanager. Reconstructed the toes where they gripped the twig. Colors are richer and fine details may differ from the print. Adaptation shared under CC BY-SA 4.0.",
+      "edit_method": "AI-assisted edge cleanup and support removal",
+      "edit_prompt": "Use case: precise-object-edit, transparent illustrated bird for a naturalist e-paper display. Image 1 is the edit target. Do a conservative, high-fidelity restoration of the original historic illustration, not a new bird. The male Western Tanager (Piranga ludoviciana) in Audubon and Havell’s print is facing LEFT. Remove the entire diagonal brown twig that extends diagonally down to the right from under the breast, including all traces between and behind the toes. Retain the two separate legs and two feet in exactly their existing locations, one foreshortened foot immediately below the left side of the belly and the second lower foot on a long thin pale gray leg toward the center. Complete just the occluded delicate toes with slender, naturally curled claws in the same engraved style, nothing held in the feet. Remove the cream paper fringe along the outside of the body, feet, pointed beak and tail, especially at the far right tip. The light ivory lines INSIDE the folded wing and feather tips are intentional, preserve them. Match the source meticulously, landscape roughly 2:1 proportions with a long, slim, nearly horizontal body, short closed pale ivory bill, dark round eye, rusty orange-red cap and cheek patch, golden lemon underparts and rump, black shoulder, two yellow bars on the folded dark wing, fine pale parallel edging to the primaries and the long dark gently upturned tail. Keep the faded warm hand-colored engraving with extremely fine etched contour strokes and hatching, the exact side profile and leg angles. No perch or support of any kind. Keep all proportions, body markings, plumage colors, perspective and composition as in the original. Output ONE isolated complete bird with a real transparent alpha background. Edge pixels should be the color of bird feathers only, with clean antialiasing, absolutely NO white or pale outline, glow, shadow, halo, matte, border, writing, or painted backdrop. Clear empty space outside the contour. Bird fills the image but keep 3% transparent safety margin on all four sides around ALL tips including beak, toes and tail. Nothing cropped. No new details or decoration. ",
+      "geometry_review": "Reviewed the bird silhouette against dark and paper-colored backgrounds.",
+      "review": {
+        "status": "reviewed",
+        "date": "2026-12-30",
+        "species_check": "Male Western Tanager from Audubon plate 354. The orange-red head, yellow body and rump, dark wings with two yellow bars and dark tail match the source.",
+        "orientation": "Left-facing horizontal pose with folded wing and slightly raised tail.",
+        "crop": "Removed the pale margin around the bird and the diagonal twig beneath both feet. Reconstructed the curled toes. The complete bill, feather tips, tail and feet fit within the transparent canvas.",
+        "scope": "Compared with the source on dark and paper-colored backgrounds. AI-assisted editing deepened the colors and can affect fine feather, bill and foot details.",
+        "reviewed_source_sha256": "2672861fefecb87d3afe47cc7bacb2dcc087c5f791d439cc31f4d99d1acac4f8",
+        "reviewed_pixel_sha256": "2a2ad3fd71c0fce3a77bd64e591024d59924d01ebfe72223086d624654cd8d8f",
+        "reviewed_sha256": "4bf9a16ddc33ca0346f4526789db5bf05ce72110a135983002467dd1779eac24"
+      }
     }
   ]
 }

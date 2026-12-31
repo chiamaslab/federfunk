@@ -141,16 +141,20 @@ It also removed prominent perches from 17 drawings. The built-in image editor
 reconstructed some toes and feather details where wood or foliage obscured the
 bird. Fine markings and colors can vary from the historical prints.
 
-The final review on 2026-12-30 cleaned the edges of the Audubon American Crow
+Another review on 2026-12-30 cleaned the edges of the Audubon American Crow
 and leaning male House Finch, the Brooks male Lesser Goldfinch, the Pine
 Grosbeak, Ruby-crowned Kinglet and Violet-green Swallow. The walking female
 Sora uses plate 233 as a reference for the reconstructed lower bill and throat.
 These seven AI-assisted edits preserve the original selection IDs.
 
+The Audubon male Western Tanager also received an AI-assisted edit on
+2026-12-30. We removed the cream border and twig and reconstructed the
+toes. The singing male by Fuertes remains unchanged.
+
 Both registries include the exact prompts, original and edited checksums,
 change notices and dated visual reviews. The PNGs in `edits/` carry credits.
 
-- `support-removals-reviewed.json` records 29 adaptations of Fugleramme
+- `support-removals-reviewed.json` records 30 adaptations of Fugleramme
   illustrations under CC BY-SA 4.0 and one edit of the public-domain Sora.
 - `bundled-support-removals-reviewed.json` records the Mountain Chickadee by
   Fuertes, Great Horned Owl and American Crow by Audubon, and Lesser Goldfinch
